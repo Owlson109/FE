@@ -545,7 +545,7 @@ body.audience{
       <path d="M147 220V246M134 233H160M566 117V146M551 131H581M617 584V598M609 591H626"/>
       <circle cx="179" cy="290" r="3.2"/><circle cx="520" cy="172" r="2.65"/><circle cx="608" cy="547" r="3"/>
     </g>
-    <path d="M185 664C269 643 489 643 554 664C582 680 510 702 368 702C234 702 159 679 185 664Z" fill="#d6ccb0" opacity=".40"/>
+    <path d="M159 669C209 653 345 651 395 666C428 677 378 700 279 701C194 701 133 684 159 669Z" fill="#d6ccb0" opacity=".40"/>
     <g class="court-lines" fill="none" stroke="#c3b18b" stroke-width="2" opacity=".7">
       <path d="M82 638H720M180 638L93 706H686L632 638M312 638L252 706M500 638L553 706"/>
       <path d="M514 637C525 666 485 688 424 688C368 687 329 668 331 638" stroke-dasharray="5 6"/>
@@ -573,7 +573,7 @@ body.audience{
       <path d="M595 244Q605 228 651 229Q698 228 716 241" fill="none" stroke="#d38a64" stroke-width="3.4"/>
     </g>
 
-    <g class="hero-person" transform="translate(-46 112) scale(.91)">
+    <g class="hero-person" transform="translate(25 284) scale(.637)">
     <g transform="translate(204 378) scale(-1 1)">
       <g class="hero-left-shoulder" transform="rotate(4)">
         <use href="#hero-upper"/>
@@ -647,35 +647,36 @@ body.audience{
       <path class="hero-star" d="M0-15l4 10 11 1-8 7 2 11-9-6-10 6 3-11-8-8 11-1Z" transform="translate(481 151)"/>
       <path d="M234 142Q213 119 283 100M440 109Q516 122 520 150" fill="none" stroke-dasharray="4 6"/>
     </g>
+    </g>
     <g class="cover-pointers" data-from="1">
       <g class="atlas-pin">
-        <path d="M374 451L432 404H487" fill="none" stroke="var(--ochre)" stroke-width="2.5"/>
-        <ellipse cx="362" cy="469" rx="66" ry="49" fill="var(--ochre)" fill-opacity=".065" stroke="var(--ochre)" stroke-width="2.9" stroke-dasharray="6 6"/>
-        <text x="490" y="413" style="font:680 29px var(--font-sans);fill:var(--ochre);paint-order:stroke;stroke:var(--plate);stroke-width:6">胸前</text>
+        <path class="hero-chest-leader" d="M263.24 571.29L307 538H387" fill="none" stroke="var(--ochre)" stroke-width="2.3"/>
+        <ellipse class="hero-chest-ring" cx="255.59" cy="582.75" rx="42" ry="31.2" fill="var(--ochre)" fill-opacity=".065" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="4 4"/>
+        <text x="393" y="546" style="font:680 27px var(--font-sans);fill:var(--ochre);paint-order:stroke;stroke:var(--plate);stroke-width:5">胸前</text>
       </g>
       <g class="atlas-pin">
-        <path class="hero-arm-leader" d="M191 443L132 396H88" fill="none" stroke="var(--sea)" stroke-width="2.5"/>
-        <g class="hero-arm-ring" transform="translate(192 444) rotate(12)"><ellipse cx="0" cy="0" rx="21" ry="55" fill="var(--sea)" fill-opacity=".06" stroke="var(--sea)" stroke-width="2.9"/></g>
-        <text x="38" y="405" style="font:680 29px var(--font-sans);fill:var(--sea);paint-order:stroke;stroke:var(--plate);stroke-width:6">上臂</text>
+        <path class="hero-arm-leader" d="M149.53 566.03L118 545H101" fill="none" stroke="var(--sea)" stroke-width="2.3"/>
+        <g class="hero-arm-ring" transform="translate(149.53 566.03) rotate(9)"><ellipse cx="0" cy="0" rx="13.38" ry="35.04" fill="var(--sea)" fill-opacity=".06" stroke="var(--sea)" stroke-width="2"/></g>
+        <text x="96" y="553" text-anchor="end" style="font:680 27px var(--font-sans);fill:var(--sea);paint-order:stroke;stroke:var(--plate);stroke-width:5">上臂</text>
       </g>
-    </g>
     </g>
     <g class="hero-track" fill="none" stroke-linecap="round" stroke-dasharray="8 8" stroke-width="2.5">
       <path class="hero-flight" opacity="0" stroke="#94744e"/>
       <path class="hero-rebound" opacity="0" stroke="#a55a43"/>
       <path class="hero-return" opacity="0" stroke="#94744e"/>
     </g>
-    <g class="hero-rim-flash" opacity="0">
+    <g class="hero-rim-flash" transform="translate(-3 18)" opacity="0">
       <path d="M598 241l-2-11-10 4 5-10-9-6 11 1 3-11 6 10 10-3-5 9 8 7-11-1Z" fill="#f2cb8a" stroke="#aa623f" stroke-width="2.15"/>
       <path d="M615 221l13-9m-11 18 11 2m-41 12-7 9" fill="none" stroke="#9f5236" stroke-width="2.45"/>
       <text x="615" y="210" transform="rotate(-9 615 210)" style="font:800 35px var(--font-display);fill:#954e35;paint-order:stroke;stroke:var(--plate);stroke-width:5px">叮！</text>
     </g>
     <g class="hero-bump" opacity="0">
-      <path d="M309 195l-9-18-19 4 7-14-14-10 19 1 5-17 11 14 16-8-5 17 17 3-15 8 2 16-13-9Z" fill="#edc67d" stroke="#a6583b" stroke-width="2.9"/>
-      <path d="M298 136l-5-9m31 10 9-7m-6 56 9 9m-61-24-10 6" fill="none" stroke="#9a5137" stroke-width="2.9"/>
-      <text x="338" y="178" transform="rotate(11 338 178)" style="font:800 42px var(--font-display);fill:#9b4733;paint-order:stroke;stroke:var(--plate);stroke-width:6px">咚！</text>
+      <g transform="translate(-307 -164)">
+        <path d="M309 195l-9-18-19 4 7-14-14-10 19 1 5-17 11 14 16-8-5 17 17 3-15 8 2 16-13-9Z" fill="#edc67d" stroke="#a6583b" stroke-width="2.9"/>
+        <path d="M298 136l-5-9m31 10 9-7m-6 56 9 9m-61-24-10 6" fill="none" stroke="#9a5137" stroke-width="2.9"/>
+      </g>
     </g>
-    <g class="hero-ball" transform="translate(558 530) scale(.8)" stroke-linecap="round">
+    <g class="hero-ball" transform="translate(457 583) scale(.64)" stroke-linecap="round">
       <circle r="39" fill="#be7053" stroke="#884331" stroke-width="3.5"/>
       <circle r="37" fill="url(#basketball-grain)" opacity=".69"/>
       <path d="M-27 24Q-11 33 6 26Q29 17 29-8Q29-22 23-29Q42-13 37 9Q34 28 16 36Q-10 46-27 24Z" fill="#9f4938" opacity=".79"/>
@@ -1086,7 +1087,7 @@ window.FEIllustrations = (() => {
 
   function prepareCover(art){
     if(coverDrawings.has(art))return coverDrawings.get(art);
-    const names=['shoulder','elbow','left-shoulder','left-elbow','face','jaw','eyes','pupils','wink',
+    const names=['person','shoulder','elbow','left-shoulder','left-elbow','face','jaw','eyes','pupils','wink',
       'brows','flight','rebound','return','rim-flash','hoop','net','bump','dizzy','daze-eyes','ball','arm-ring','arm-leader'];
     const shapes=Object.fromEntries(names.map(name=>[name,art.querySelector('.hero-'+name)]));
     const stars=Array.from(art.querySelectorAll('.hero-star'));
@@ -1110,22 +1111,37 @@ window.FEIllustrations = (() => {
       [.954,  8, 11, 6,-48,  -2, 0,  0,  0,  5, 4],
       [.982,...rest],[1,...rest]
     ];
-    const launch=[556,382],rim=[574,222],skull=[308,156],held=[558,530];
-    const aim=[541,30],bounce=[455,-5],back=[474,29];
+    const actorTransform=shapes.person.transform.baseVal.consolidate().matrix;
+    const toCourt=([x,y])=>{
+      const position=new DOMPoint(x,y).matrixTransform(actorTransform);
+      return [position.x,position.y];
+    };
+    const release=.245,rimHit=.46,headHit=.73,catchTime=.97;
+    const ballScale=.64;
+    // Ball centre at contact with the front-left edge of the rim at (595, 243).
+    const rim=[577,222];
+    const skullContact=toCourt([399,84]);
+    const skull=[skullContact[0]+8,skullContact[1]-23];
+    const aim=[515,31],bounce=[431,69],back=[386,243];
+    const launch=ballInHand(pose(release)),caught=ballInHand(pose(catchTime));
+    shapes.bump.setAttribute('transform',`translate(${point(skullContact)}) scale(.76)`);
+    function ballInHand([shoulder,elbow]){
+      const radians=Math.PI/180;
+      const joint=rotate([32,147],shoulder*radians,[0,0]);
+      const palm=rotate([119,-64],(shoulder+elbow)*radians,[0,0]);
+      const [x,y]=toCourt([526+joint[0]+palm[0],381+joint[1]+palm[1]]);
+      return [x+4,y-25];
+    }
     function arc(a,h,b,t){const r=1-t;return a.map((p,i)=>p*r*r+2*r*t*h[i]+b[i]*t*t);}
     function path(a,h,b){return `M${point(a)}Q${point(h)} ${point(b)}`;}
     shapes.flight.setAttribute('d',path(launch,aim,rim));
     shapes.rebound.setAttribute('d',path(rim,bounce,skull));
-    shapes.return.setAttribute('d',path(skull,back,held));
-    function ballAt(t){
-      if(t<.05||t>=.973)return held;
-      if(t<.245){
-        const s=smooth((t-.05)/.195);
-        return [lerp(held[0],launch[0],s)-27*Math.sin(Math.PI*s),lerp(held[1],launch[1],s)+8*Math.sin(Math.PI*2*s)];
-      }
-      if(t<.46)return arc(launch,aim,rim,(t-.245)/.215);
-      if(t<.73)return arc(rim,bounce,skull,(t-.46)/.27);
-      return arc(skull,back,held,(t-.73)/.243);
+    shapes.return.setAttribute('d',path(skull,back,caught));
+    function ballAt(t,angles){
+      if(t<release||t>=catchTime)return ballInHand(angles);
+      if(t<rimHit)return arc(launch,aim,rim,(t-release)/(rimHit-release));
+      if(t<headHit)return arc(rim,bounce,skull,(t-rimHit)/(headHit-rimHit));
+      return arc(skull,back,caught,(t-headHit)/(catchTime-headHit));
     }
     function pose(t){
       const index=poses.findIndex(row=>row[0]>=t);
@@ -1137,8 +1153,9 @@ window.FEIllustrations = (() => {
     function pulse(t,begin,end){return t<=begin||t>=end?0:Math.sin(Math.PI*(t-begin)/(end-begin));}
     function show(shape,opacity){shape.style.opacity=String(round(opacity));}
     function draw(t){
-      const [x,y]=ballAt(t);
-      const [shoulder,elbow,leftShoulder,leftElbow,head,jaw,jawX,jawAngle,gazeX,gazeY]=pose(t);
+      const angles=pose(t);
+      const [x,y]=ballAt(t,angles);
+      const [shoulder,elbow,leftShoulder,leftElbow,head,jaw,jawX,jawAngle,gazeX,gazeY]=angles;
       const surprise=pulse(t,.725,.943);
       const blink=Math.max(pulse(t,.023,.067),pulse(t,.915,.969));
       const dizzy=pulse(t,.75,.955);
@@ -1154,13 +1171,13 @@ window.FEIllustrations = (() => {
       const eyeSwap=clamp(dizzy*1.65);
       show(shapes.eyes,1-eyeSwap);show(shapes['daze-eyes'],eyeSwap);
       show(shapes.wink,pulse(t,.94,.974)*.85);
-      show(shapes.bump,pulse(t,.702,.818));
+      show(shapes.bump,pulse(t,headHit-.003,headHit+.088));
       show(shapes.dizzy,clamp(dizzy*1.3));
       show(shapes.flight,pulse(t,.247,.516)*.55);
       show(shapes.rebound,pulse(t,.465,.774)*.69);
       show(shapes.return,pulse(t,.745,.975)*.44);
-      show(shapes['rim-flash'],pulse(t,.427,.533));
-      const shake=t>.46&&t<.58?Math.sin((t-.46)*190)*Math.exp(-(t-.46)*43):0;
+      show(shapes['rim-flash'],pulse(t,rimHit-.006,rimHit+.073));
+      const shake=t>rimHit&&t<rimHit+.12?Math.sin((t-rimHit)*190)*Math.exp(-(t-rimHit)*43):0;
       shapes.hoop.setAttribute('transform',`translate(0 ${round(shake*5)})`);
       shapes.net.setAttribute('transform',`rotate(${round(shake*8)} 656 245)`);
       const phase=(t-.74)*22;
@@ -1173,11 +1190,11 @@ window.FEIllustrations = (() => {
       const rimImpact=.15*pulse(t,.444,.486),headImpact=.17*pulse(t,.720,.756);
       const squash=rimImpact+headImpact+.12*pulse(t,.956,.993);
       const spin=1080*smooth(clamp((t-.13)/.84));
-      shapes.ball.setAttribute('transform',`translate(${round(x)} ${round(y)}) scale(${round(.80*(1+squash))} ${round(.80*(1-squash))}) rotate(${round(spin)})`);
+      shapes.ball.setAttribute('transform',`translate(${round(x)} ${round(y)}) scale(${round(ballScale*(1+squash))} ${round(ballScale*(1-squash))}) rotate(${round(spin)})`);
       const joint=rotate([217,442],leftShoulder*Math.PI/180,[204,378]);
-      const markX=round(408-joint[0]),markY=round(joint[1]);
-      shapes['arm-ring'].setAttribute('transform',`translate(${markX} ${markY}) rotate(${round(13-leftShoulder)})`);
-      shapes['arm-leader'].setAttribute('d',`M${markX} ${markY}L132 396H88`);
+      const mark=point(toCourt([408-joint[0],joint[1]]));
+      shapes['arm-ring'].setAttribute('transform',`translate(${mark}) rotate(${round(13-leftShoulder)})`);
+      shapes['arm-leader'].setAttribute('d',`M${mark}L118 545H101`);
     }
     coverDrawings.set(art,draw);
     return draw;
