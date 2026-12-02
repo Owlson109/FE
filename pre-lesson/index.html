@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173d35">
+<title>骨頭怎樣在關節活動？ · 觀課預備課</title>
+<style>
+/* html-ppt :: base.css — reset + shared tokens + layout primitives */
+/* Default tokens. Themes in assets/themes/*.css override the :root block. */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f7f7f8;
+  --surface: #ffffff;
+  --surface-2: #f2f2f4;
+  --border: rgba(0,0,0,.08);
+  --border-strong: rgba(0,0,0,.16);
+  --text-1: #111216;
+  --text-2: #55596a;
+  --text-3: #8a8f9e;
+  --accent: #3b6cff;
+  /* Text drawn on top of an --accent fill. Every theme in assets/themes/
+   * and every full-deck style.css overrides this with whichever of white /
+   * near-black clears WCAG AA against its own accent — a hardcoded ink
+   * cannot, because accents here range from #ffffff to #000000.
+   * This default is black rather than white on purpose: against the default
+   * --accent #3b6cff, white measures 4.40:1 and black 4.77:1, so only black
+   * clears AA for normal text. Reached by any deck that links no theme. */
+  --accent-ink: #000000;
+  --accent-2: #7a5cff;
+  --accent-3: #ff5c8a;
+  --good: #1aaf6c;
+  --warn: #f5a524;
+  --bad:  #e0445a;
+  --grad: linear-gradient(135deg,#3b6cff,#7a5cff 55%,#ff5c8a);
+  --grad-soft: linear-gradient(135deg,#eef2ff,#f5ecff 55%,#ffeef5);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-lg: 26px;
+  --shadow: 0 10px 30px rgba(18,24,40,.08), 0 2px 6px rgba(18,24,40,.04);
+  --shadow-lg: 0 24px 60px rgba(18,24,40,.14), 0 6px 16px rgba(18,24,40,.06);
+  --font-sans: 'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  --font-serif: 'Playfair Display','Noto Serif SC',Georgia,serif;
+  --font-mono: 'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,monospace;
+  --font-display: var(--font-sans);
+  --letter-tight: -.03em;
+  --letter-normal: -.01em;
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text-1);
+  font-family:var(--font-sans);font-weight:400;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  letter-spacing:var(--letter-normal)}
+
+/* Viewport host: centres the fixed-size design canvas and letterboxes the rest.
+   Every px in a slide therefore means the same thing in the browser, in the
+   presenter preview, in the overview thumbnail and in a headless render. */
+body{width:100vw;height:100vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center}
+img,svg,video{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code,kbd,pre,samp{font-family:var(--font-mono)}
+
+/* ================= SLIDE SYSTEM ================= */
+/* ================= DESIGN CANVAS =================
+   Slides are authored against a FIXED 1920x1080 canvas and scaled to fit the
+   viewport by runtime.js (--deck-scale). Before this, .deck was 100vw/100vh
+   while type and spacing stayed in absolute px, so a 1512x850 laptop window
+   and a 1920x1080 render produced visibly different pages (issue #20).
+
+   Escape hatches:
+     <body data-fit="fluid">      -> old behaviour, canvas follows the viewport
+     <div class="deck" data-w=".." data-h="..">  -> custom canvas (e.g. 1080x1440 for 3:4)
+*/
+.deck{position:relative;flex:none;
+  width:var(--deck-w,1920px);height:var(--deck-h,1080px);
+  overflow:hidden;background:var(--bg);
+  transform:scale(var(--deck-scale,1));transform-origin:center center}
+
+/* Opt out: fluid canvas, exactly what the deck did before. */
+body[data-fit="fluid"]{display:block}
+body[data-fit="fluid"] .deck{width:100vw;height:100vh;transform:none}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:72px 96px;
+  box-sizing:border-box;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s var(--ease), transform .5s var(--ease);
+  transform:translateX(30px);
+  overflow:hidden;
+}
+.slide.is-active{opacity:1;pointer-events:auto;transform:translateX(0);z-index:2}
+.slide.is-prev{transform:translateX(-30px)}
+
+/* single-page standalone (used when a layout file is opened directly) */
+body.single .slide{position:relative;width:100%;height:100%;opacity:1;transform:none;pointer-events:auto}
+body[data-fit="fluid"].single .slide{width:100vw;height:100vh}
+
+/* ================= TYPOGRAPHY ================= */
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.kicker{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+h1.title,.h1{font-family:var(--font-display);font-size:72px;line-height:1.05;font-weight:800;letter-spacing:var(--letter-tight);margin:0 0 18px;color:var(--text-1)}
+h2.title,.h2{font-family:var(--font-display);font-size:54px;line-height:1.1;font-weight:700;letter-spacing:var(--letter-tight);margin:0 0 14px}
+h3,.h3{font-size:32px;line-height:1.2;font-weight:600;letter-spacing:var(--letter-normal);margin:0 0 10px}
+h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
+.lede{font-size:22px;line-height:1.55;color:var(--text-2);font-weight:300;max-width:62ch}
+.dim{color:var(--text-2)}
+.dim2{color:var(--text-3)}
+.mono{font-family:var(--font-mono)}
+.serif{font-family:var(--font-serif)}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+/* ================= LAYOUT PRIMITIVES ================= */
+.stack>*+*{margin-top:14px}
+.row{display:flex;gap:24px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
+.fill{flex:1}
+.sp-t{padding-top:24px}.sp-b{padding-bottom:24px}
+.mt-s{margin-top:8px}.mt-m{margin-top:18px}.mt-l{margin-top:32px}
+.mb-s{margin-bottom:8px}.mb-m{margin-bottom:18px}.mb-l{margin-bottom:32px}
+
+/* ================= CARDS ================= */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card-soft{background:var(--surface-2);border:1px solid var(--border)}
+.card-outline{background:transparent;border:1.5px solid var(--border-strong);box-shadow:none}
+.card-accent{background:var(--surface);border-top:3px solid var(--accent)}
+.card-hover{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card-hover:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:500;
+  background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.pill-accent{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+
+/* ================= BARS / DIVIDERS ================= */
+.divider{height:1px;background:var(--border);width:100%}
+.divider-accent{height:3px;width:72px;background:var(--accent);border-radius:2px}
+
+/* ================= IMAGES (issue #17) =================
+ * Framing primitives shared by every image-* layout. The frame owns the
+ * aspect ratio and the crop; the <img> just fills it. That's what lets you
+ * swap in a photo of any shape without touching the layout.
+ *   <figure class="img-frame"><img src="…" alt=""></figure>
+ *   .img-frame.contain  -> letterbox instead of crop (screenshots, diagrams,
+ *                          logos — anything where cropping loses information)
+ *   --img-ratio         -> aspect ratio of the frame (default 16/10)
+ *   --img-pos           -> object-position, e.g. "top" to protect a headline
+ */
+.img-frame{position:relative;margin:0;overflow:hidden;
+  border-radius:var(--radius);box-shadow:var(--shadow);background:var(--surface-2);
+  aspect-ratio:var(--img-ratio,16/10)}
+.img-frame > img{width:100%;height:100%;object-fit:cover;object-position:var(--img-pos,center)}
+.img-frame.contain{background:var(--bg-soft);box-shadow:none;border:1px solid var(--border)}
+.img-frame.contain > img{object-fit:contain}
+.img-frame.fill{height:100%;aspect-ratio:auto}
+.img-scrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 42%,rgba(8,10,20,.72))}
+.img-cap{margin:10px 2px 0;font-size:14px;line-height:1.5;color:var(--text-3)}
+.img-tag{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;
+  background:rgba(10,12,20,.55);color:#fff;font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;backdrop-filter:blur(6px)}
+
+/* ================= CHROME (header/footer/progress) ================= */
+.deck-header{position:absolute;top:24px;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--text-3);letter-spacing:.12em;text-transform:uppercase;z-index:10;pointer-events:none}
+.deck-footer{position:absolute;bottom:24px;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--text-3);z-index:10;pointer-events:none}
+.slide-number::before{content:attr(data-current)}
+.slide-number::after{content:" / " attr(data-total)}
+.progress-bar{position:fixed;left:0;right:0;bottom:0;height:3px;background:transparent;z-index:20}
+.progress-bar > span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s var(--ease)}
+
+/* ---- custom logo (issue #11) ----
+ * One logo per deck, drawn over the slide area. Two ways in, same CSS:
+ *   1. hand-author it  -> <img class="deck-logo" data-pos="bottom-right" src="…">
+ *   2. declare it once -> <body data-logo="…" data-logo-position="bottom-right">
+ * (1) needs no JS at all; (2) is created by runtime.js. It lives inside .deck
+ * so it scales with the deck. On an exported PDF it is painted per page by the
+ * @media print block below, not by this element — see the note there. */
+.deck-logo{position:absolute;z-index:11;pointer-events:none;
+  height:var(--logo-size,44px);width:auto;max-width:30%;object-fit:contain;
+  opacity:var(--logo-opacity,.9)}
+.deck-logo[data-pos="top-left"]     {top:var(--logo-inset-y,28px);left:var(--logo-inset-x,40px)}
+.deck-logo[data-pos="top-right"]    {top:var(--logo-inset-y,28px);right:var(--logo-inset-x,40px)}
+.deck-logo[data-pos="bottom-left"]  {bottom:var(--logo-inset-y,28px);left:var(--logo-inset-x,40px)}
+.deck-logo[data-pos="bottom-right"] {bottom:var(--logo-inset-y,28px);right:var(--logo-inset-x,40px)}
+.deck-logo:not([data-pos])          {top:28px;right:40px}
+
+/* ================= PRESENTER / OVERVIEW ================= */
+/* Keep this list in sync with NOTE_SEL in assets/runtime.js — the runtime
+ * reads speaker notes from all of these, so all of them must be hidden
+ * from the audience. */
+.notes,.speaker-notes{display:none!important}
+.notes-overlay{position:fixed;inset:auto 0 0 0;max-height:42vh;background:rgba(20,22,30,.95);color:#e8ebf4;
+  padding:20px 32px;font-size:16px;line-height:1.6;border-top:1px solid rgba(255,255,255,.1);transform:translateY(100%);
+  transition:transform .3s var(--ease);z-index:40;overflow:auto;font-family:var(--font-sans)}
+.notes-overlay.open{transform:translateY(0)}
+.overview{position:fixed;inset:0;background:rgba(10,12,18,.92);backdrop-filter:blur(12px);z-index:50;
+  display:none;padding:40px;overflow:auto}
+.overview.open{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-content:start}
+.overview .thumb{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  aspect-ratio:16/9;overflow:hidden;cursor:pointer;position:relative;color:var(--text-1);padding:16px;
+  font-size:11px;transition:transform .2s var(--ease)}
+.overview .thumb:hover{transform:scale(1.04)}
+.overview .thumb .n{position:absolute;top:8px;left:10px;font-weight:700;font-size:14px;color:var(--text-3)}
+.overview .thumb .t{position:absolute;bottom:10px;left:14px;right:14px;font-weight:600;color:var(--text-1)}
+
+/* ================= PRESENTER VIEW ================= */
+/* Presenter view opens in a separate popup window (S key).
+ * All presenter styles are self-contained in the popup HTML generated by runtime.js.
+ * The audience window (this file) is NOT affected — it stays as normal deck view.
+ * Only the .notes class below is needed to hide speaker notes from audience. */
+
+/* ================= UTILITY ================= */
+.hidden{display:none!important}
+.nowrap{white-space:nowrap}
+.tr{text-align:right}.tc{text-align:center}.tl{text-align:left}
+.uppercase{text-transform:uppercase;letter-spacing:.12em}
+
+/* ================= PRINT ================= */
+@media print{
+  /* Every declaration here is !important on purpose. A template stylesheet
+   * scopes its rules as `.tpl-name .slide`, which is specificity (0,2,0) and
+   * beats a bare `.slide` at (0,1,0) — so without !important a template
+   * silently keeps its screen layout in print. That is how dir-key-nav-minimal
+   * (position:absolute) printed 8 slides onto 1 page and xhs-post printed 9
+   * onto 2: only the opacity/transform declarations on this rule carried
+   * !important, and the ones that decide pagination did not. */
+  body{display:block!important;width:auto!important;height:auto!important;overflow:visible!important}
+  .deck{transform:none!important;width:100%!important;height:auto!important;
+        min-height:0!important;display:block!important}
+  .slide{position:relative!important;inset:auto!important;
+         opacity:1!important;transform:none!important;
+         page-break-after:always;break-after:page;
+         width:100%!important;height:100vh!important;max-height:100vh!important}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .deck-header,.deck-footer,.progress-bar,.notes-overlay,.overview{display:none!important}
+
+  /* Logo in print. The .deck-logo element is position:absolute inside .deck,
+   * and print collapses .deck to height:auto with every slide stacked — so the
+   * element can only anchor ONCE against the whole document and lands on a
+   * single page (or none). Hide it and paint the logo per slide instead: in
+   * print one .slide is exactly one page. runtime.js mirrors the image URL and
+   * placement onto .deck (--logo-print / data-logo-print), so this only kicks
+   * in when the runtime is present; a JS-less deck keeps the element. */
+  .deck[data-logo-print] > .deck-logo{display:none!important}
+  .deck[data-logo-print] .slide:not([data-no-logo])::after{
+    content:"";position:absolute;z-index:11;pointer-events:none;
+    width:30%;height:var(--logo-size,44px);
+    background-image:var(--logo-print);background-repeat:no-repeat;
+    background-size:contain;opacity:var(--logo-opacity,.9)}
+  .deck[data-logo-print="top-left"]     .slide:not([data-no-logo])::after{top:var(--logo-inset-y,28px);left:var(--logo-inset-x,40px);background-position:left top}
+  .deck[data-logo-print="top-right"]    .slide:not([data-no-logo])::after{top:var(--logo-inset-y,28px);right:var(--logo-inset-x,40px);background-position:right top}
+  .deck[data-logo-print="bottom-left"]  .slide:not([data-no-logo])::after{bottom:var(--logo-inset-y,28px);left:var(--logo-inset-x,40px);background-position:left bottom}
+  .deck[data-logo-print="bottom-right"] .slide:not([data-no-logo])::after{bottom:var(--logo-inset-y,28px);right:var(--logo-inset-x,40px);background-position:right bottom}
+}
+
+/* course-module — academic but friendly */
+.tpl-course-module{
+  --bg:#fbfaf6;--bg-soft:#f4f1e8;--surface:#ffffff;--surface-2:#f6f3ea;
+  --border:rgba(60,45,20,.12);--border-strong:rgba(60,45,20,.24);
+  --text-1:#2a2418;--text-2:#5a5140;--text-3:#8a7f68;
+  --accent:#2d7d6e;--accent-2:#d88a3a;--accent-3:#c4593f;
+  --accent-ink:#ffffff;  /* text on --accent — 4.9:1 */
+  --grad:linear-gradient(135deg,#2d7d6e,#4ea893);
+  --radius:14px;--radius-lg:20px;
+  --shadow:0 12px 30px rgba(60,45,20,.07);
+  font-family:'Inter','Noto Sans SC',sans-serif;
+}
+.tpl-course-module .slide{padding:64px 80px;background:var(--bg);display:grid;grid-template-columns:260px 1fr;gap:56px;align-content:start}
+.tpl-course-module .slide.full{grid-template-columns:1fr;display:flex;flex-direction:column;justify-content:center}
+.tpl-course-module .sidebar{border-right:1px solid var(--border);padding-right:32px;position:relative}
+.tpl-course-module .sidebar .brand{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--accent)}
+.tpl-course-module .sidebar .brand::before{content:"✦ ";color:var(--accent-2)}
+.tpl-course-module .sidebar h5{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-3);margin:32px 0 12px}
+.tpl-course-module .obj-list{list-style:none;padding:0;margin:0;font-size:13px;color:var(--text-2);line-height:1.5}
+.tpl-course-module .obj-list li{padding:8px 0 8px 22px;position:relative;border-bottom:1px dashed var(--border)}
+.tpl-course-module .obj-list li::before{content:"○";position:absolute;left:0;top:8px;color:var(--accent)}
+.tpl-course-module .obj-list li.done::before{content:"●";color:var(--accent)}
+.tpl-course-module .obj-list li.current{color:var(--text-1);font-weight:700}
+.tpl-course-module .obj-list li.current::before{content:"▸";color:var(--accent-2)}
+.tpl-course-module .main{min-width:0}
+.tpl-course-module .h1{font-family:'Playfair Display',serif;font-size:72px;line-height:1.02;font-weight:800;letter-spacing:-.02em;color:var(--text-1)}
+.tpl-course-module .h2{font-family:'Playfair Display',serif;font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-.015em;color:var(--text-1)}
+.tpl-course-module h3,.tpl-course-module h4{color:var(--text-1)}
+.tpl-course-module .kicker{color:var(--accent-2);font-size:12px;font-weight:700;letter-spacing:.14em}
+.tpl-course-module .lede{font-size:20px;color:var(--text-2);line-height:1.7}
+.tpl-course-module .callout{border-left:4px solid var(--accent-2);background:var(--surface-2);padding:20px 24px;border-radius:0 var(--radius) var(--radius) 0;margin-top:24px}
+.tpl-course-module .callout b{color:var(--accent-2)}
+.tpl-course-module .concept-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow)}
+.tpl-course-module .concept-box h4{margin-top:0;color:var(--accent)}
+.tpl-course-module .exercise{background:#fff8ed;border:1.5px dashed var(--accent-2);border-radius:var(--radius);padding:24px 28px}
+.tpl-course-module .exercise::before{content:"✎ Exercise";display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent-2);margin-bottom:10px;text-transform:uppercase}
+.tpl-course-module .code{background:#2a2418;color:#f4f1e8;border-radius:var(--radius);padding:20px 24px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;overflow:auto}
+.tpl-course-module .code .cmt{color:#8a7f68;font-style:italic}
+.tpl-course-module .code .kw{color:#e8a770}
+.tpl-course-module .code .str{color:#8ec6b2}
+.tpl-course-module .mcq{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.tpl-course-module .mcq .letter{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--text-3);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--text-2)}
+.tpl-course-module .mcq.correct{border-color:var(--accent);background:rgba(45,125,110,.06)}
+.tpl-course-module .mcq.correct .letter{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.tpl-course-module .pill-academic{display:inline-block;padding:4px 12px;border-radius:4px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;color:var(--text-2);font-family:'JetBrains Mono',monospace}
+.tpl-course-module .slide.full .h1{font-size:88px}
+.tpl-course-module .deck-footer{color:var(--text-3)}
+
+:root,body.tpl-course-module{
+  --ink:#173d35;--muted:#3f5e51;--paper:#f8f7ef;--plate:#efeee2;--line:#c8cdbb;
+  --rust:#9a422f;--copper:#eeae87;--green:#236d5e;--tint:#e5ede2;--outer:#102b25;
+  --bg:var(--paper);--surface:var(--plate);--text-1:var(--ink);--text-2:var(--muted);--accent:var(--green);
+  --font-sans:"PingFang HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif;
+  --font-serif:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;
+  font-family:var(--font-sans);letter-spacing:0
+}
+body.tpl-course-module{background:var(--outer);height:100dvh;width:100%;color:var(--ink)}
+.tpl-course-module .slide{
+  display:flex;flex-direction:column;justify-content:flex-start;gap:34px;
+  padding:66px 92px 92px;background:var(--paper)
+}
+.slide:not(.is-active){visibility:hidden}
+.tpl-course-module .cover{
+  display:grid;grid-template-columns: .82fr 1.18fr;align-items:center;gap:58px;
+  background:var(--ink);color:var(--paper);padding-top:62px
+}
+.cover-copy{min-width:0}
+.kicker,.tpl-course-module .kicker{
+  margin:0 0 15px;font-size:28px;font-weight:750;letter-spacing:.09em;color:var(--green)
+}
+.cover .kicker{color:#dce5cd;border-top:2px solid #a6b69a;padding-top:19px;margin-bottom:36px}
+h1,h2,p,figure,ol{margin:0}
+h1,h2{font-family:var(--font-serif);font-weight:800;letter-spacing:-.065em}
+h1{font-size:125px;line-height:1.17}
+h1 em{color:var(--copper);font-style:normal}
+.intro{font-size:39px;line-height:1.63;margin-top:39px;max-width:14em;color:#f3eedf}
+.slide>header{border-bottom:2px solid var(--line);padding-bottom:24px}
+h2{font-size:81px;line-height:1.18}
+.split{
+  display:grid;grid-template-columns:1.23fr .77fr;align-items:center;
+  gap:56px;flex:1;min-height:0
+}
+.split>*{min-width:0}
+.board.img-frame{
+  display:flex;flex-direction:column;justify-content:center;align-self:center;
+  aspect-ratio:auto;width:100%;overflow:hidden;border:1.5px solid var(--line);border-radius:20px;
+  background:var(--plate);box-shadow:none
+}
+.board canvas{display:block;width:100%;height:auto;aspect-ratio:1000/610}
+.cover-board.img-frame{border:0;background:#eae8d9}
+.board figcaption{
+  display:flex;justify-content:space-between;gap:20px;
+  border-top:1.5px solid var(--line);padding:13px 24px;
+  background:var(--paper);color:var(--muted);font-size:25px;font-weight:650
+}
+.text-column{display:flex;flex-direction:column;gap:22px}
+.prompt{font-size:43px;line-height:1.5;font-weight:700}
+.answer{border-left:6px solid var(--green);background:var(--tint);padding:16px 22px;font-size:35px;line-height:1.45}
+.answer p+p{margin-top:8px}
+.bridge{font-size:29px;color:var(--muted)}
+.answer[hidden]{display:none}
+.sentence{border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:15px 0;font-size:31px}
+.pick-row,.controls{display:flex;flex-wrap:wrap;gap:12px}
+button{font:inherit;cursor:pointer}
+.text-column button{
+  border:1.6px solid var(--green);border-radius:12px;background:var(--paper);color:var(--ink);
+  padding:9px 20px;font-size:28px;font-weight:700;min-height:58px
+}
+.text-column button:hover,.text-column button[aria-expanded="true"],.text-column button[aria-pressed="true"]{
+  background:var(--ink);color:var(--paper)
+}
+button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.tasks{padding-left:1.45em;font-size:36px;line-height:1.47}
+.tasks li{padding-left:5px}
+.tasks li+li{margin-top:11px}
+.tasks li::marker{color:var(--green);font-weight:800}
+.assist{font-size:25px;color:var(--muted)}
+canvas[data-art="practice"]{touch-action:none;cursor:crosshair}
+.control-dock{
+  position:fixed;z-index:50;left:50%;bottom:max(8px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);display:flex;align-items:center;gap:5px;
+  max-width:calc(100% - 16px);width:max-content;padding:5px;
+  color:#f4f4e9;background:#173d35f5;border:1px solid #759687;border-radius:12px;
+  box-shadow:0 4px 15px #0c21183c;font:650 13px/1.4 var(--font-sans)
+}
+.control-dock button{background:transparent;border:0;color:inherit;padding:6px 9px;border-radius:7px;white-space:nowrap;min-height:32px}
+.control-dock button:hover,.control-dock button[aria-expanded=true]{background:#315f50}
+.control-dock button[data-nav=next]:enabled{background:#e5ede2;color:#173d35}
+.control-dock button:disabled{opacity:.49;cursor:default}
+.control-dock .slide-number{font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 2px}
+body.preview-only .control-dock{display:none}
+.notes-overlay{bottom:57px;z-index:70;color:#f5f4e9;background:#173d35f5;font-size:20px;border:1px solid #759687;box-shadow:0 4px 18px #10251b50}
+.notes-overlay p{margin:0}
+.progress-bar{display:none}
+@media (max-width:700px) and (orientation:portrait){
+  body.tpl-course-module:not(.preview-only){display:block;overflow:auto;min-height:100dvh;height:auto}
+  body:not(.preview-only) .deck{transform:none;width:100%;height:auto;min-height:100dvh;overflow:visible}
+  body:not(.preview-only) .deck>.slide{display:none}
+  body:not(.preview-only) .deck>.slide.is-active{position:relative;display:flex;padding:22px 17px 77px;gap:18px;min-height:100dvh}
+  body:not(.preview-only) .deck>.cover{justify-content:center}
+  body:not(.preview-only) .split{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .slide>header{padding-bottom:11px}
+  .cover .kicker,.tpl-course-module .kicker{font-size:14px;margin-bottom:10px}
+  .cover .kicker{padding-top:9px;margin-bottom:14px}
+  h1{font-size:clamp(45px,10vw,68px)}
+  h2{font-size:clamp(33px,8.3vw,55px)}
+  .intro,.prompt{font-size:22px;margin-top:12px}
+  .board.img-frame{border-radius:11px}
+  .board figcaption{font-size:12px;gap:5px;padding:7px 9px}
+  .text-column{gap:12px}
+  .text-column button{font-size:15px;min-height:42px;padding:7px 11px}
+  .tasks,.answer{font-size:19px}
+  .answer{padding:9px 12px;border-left-width:4px}
+  .sentence,.bridge,.assist{font-size:16px}
+  .notes-overlay{font-size:16px}
+  .control-dock button{padding-inline:6px}
+}
+@media (max-width:355px){
+  .control-dock button span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide{transition:none}
+}
+.tpl-course-module .cover{align-content:center}
+.cover .intro{max-width:17em;text-wrap:pretty}
+.notes-overlay:not(.open){visibility:hidden;pointer-events:none}
+.notes-overlay.open{visibility:visible}
+</style>
+</head>
+<body class="tpl-course-module">
+<main class="deck" data-w="1920" data-h="1080" aria-label="骨骼與關節預備課">
+  <section class="slide cover is-active" data-title="骨頭怎樣在關節活動？">
+    <div class="cover-copy">
+      <p class="kicker">運動及體適能教練 · 觀課預備課</p>
+      <h1>骨頭怎樣在<br><em>關節活動？</em></h1>
+      <p class="intro">屈一屈手肘。你能指出哪一段在動，以及動作發生在哪個關節嗎？</p>
+    </div>
+    <figure class="board img-frame contain cover-board">
+      <canvas width="1000" height="610" data-art="cover" role="img" aria-label="手臂由伸直轉為屈肘的示意圖，曲線表示前臂移動的方向"></canvas>
+      <figcaption><span>手臂側面</span><span>觀察屈肘前後</span></figcaption>
+    </figure>
+    <aside class="notes"><p><strong>0–2 分鐘</strong>。請全班坐着屈肘一次，手靠近同側肩。讓學生用另一隻手指出正在移動的一整段。聽取兩個答案，再翻頁。</p></aside>
+  </section>
+
+  <section class="slide" data-title="上臂、手肘與前臂">
+    <header><p class="kicker">觀察自己的動作</p><h2>哪一段手臂在動？</h2></header>
+    <div class="split">
+      <figure class="board img-frame contain">
+        <canvas width="1000" height="610" data-art="elbow" role="img" aria-label="側面手臂示意圖，可播放屈肘及顯示上臂、肘關節與前臂"></canvas>
+        <figcaption><span>上臂貼近身旁</span><span>屈肘示範</span></figcaption>
+      </figure>
+      <div class="text-column">
+        <p class="prompt">上臂貼近身旁，屈肘讓手靠近肩部。用另一隻手指出移動的一整段。</p>
+        <div class="controls"><button data-play>播放屈肘</button><button data-show="elbow" aria-expanded="false">顯示標記</button></div>
+        <p class="answer" data-answer="elbow" hidden>上臂大致保持穩定，前臂在肘關節屈曲時向上移動。</p>
+      </div>
+    </div>
+    <aside class="notes"><p><strong>2–5 分鐘</strong>。讓學生沿着上臂由肩摸到肘，再沿着前臂由肘摸到腕。重做一次屈肘，先聽同桌互答，再揭示骨段和關節的位置。</p></aside>
+  </section>
+
+  <section class="slide" data-title="在骨骼圖上找骨">
+    <header><p class="kicker">認識骨段</p><h2>在骨骼圖上找三塊骨</h2></header>
+    <div class="split">
+      <figure class="board img-frame contain">
+        <canvas width="1000" height="610" data-art="skeleton" role="img" aria-label="正面骨骼簡圖，依選項標示上臂、大腿或小腿的一塊骨"></canvas>
+        <figcaption><span>正面觀</span><span>骨骼簡圖</span></figcaption>
+      </figure>
+      <div class="text-column">
+        <p class="prompt">先在自己身上指出上臂、大腿和小腿，再到圖上找。</p>
+        <div class="pick-row" role="group" aria-label="顯示骨的位置">
+          <button data-bone="humerus" aria-pressed="false">肱骨</button>
+          <button data-bone="femur" aria-pressed="false">股骨</button>
+          <button data-bone="tibia" aria-pressed="false">脛骨</button>
+        </div>
+        <p class="answer" data-bone-info tabindex="-1" aria-live="polite" hidden></p>
+      </div>
+    </div>
+    <aside class="notes"><p><strong>5–9 分鐘</strong>。每塊骨給學生約十秒定位，再按骨名核對。指出脛骨是小腿兩塊長骨中較粗、較靠內側的一塊。請全班由近到遠指出其中一塊骨的兩端。</p></aside>
+  </section>
+
+  <section class="slide" data-title="同一塊骨的近端和遠端">
+    <header><p class="kicker">沿同一肢體判斷位置</p><h2>哪一端較接近軀幹？</h2></header>
+    <div class="split">
+      <figure class="board img-frame contain">
+        <canvas width="1000" height="610" data-art="ends" role="img" aria-label="肱骨兩端示意，A 端接近肩關節，B 端接近肘關節"></canvas>
+        <figcaption><span>肱骨</span><span>由肩至肘</span></figcaption>
+      </figure>
+      <div class="text-column">
+        <p class="prompt">沿着上臂比較 A、B 兩端。哪一端較接近軀幹？</p>
+        <div class="controls"><button data-show="ends" aria-expanded="false">核對近端與遠端</button></div>
+        <div class="answer" data-answer="ends" hidden>
+          <p><b>A　近端</b>　較接近軀幹，靠肩。</p>
+          <p><b>B　遠端</b>　較遠離軀幹，靠肘。</p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes"><p><strong>9–12 分鐘</strong>。先讓學生同桌說出 A 或 B 和理由。揭示後請他們屈肘再判斷一次，強調要沿同一肢體辨認位置。可用股骨靠髖的一端作口頭追問。</p></aside>
+  </section>
+
+  <section class="slide" data-title="為三個動作命名">
+    <header><p class="kicker">跟着做，再用一句話描述</p><h2>為三個動作命名</h2></header>
+    <div class="split">
+      <figure class="board img-frame contain">
+        <canvas width="1000" height="610" data-art="moves" role="img" aria-label="可切換的屈肘、肩外展和伸膝示範"></canvas>
+        <figcaption><span data-move-caption>側面觀 · 手臂</span><span>觀察移動方向</span></figcaption>
+      </figure>
+      <div class="text-column">
+        <div class="pick-row" role="group" aria-label="選擇示範動作">
+          <button data-move="elbow" aria-pressed="true">動作 A</button>
+          <button data-move="shoulder" aria-pressed="false">動作 B</button>
+          <button data-move="knee" aria-pressed="false">動作 C</button>
+        </div>
+        <p class="prompt" data-move-task>上臂貼近身旁，屈肘讓手靠近肩部。</p>
+        <div class="controls"><button data-play>播放動作</button><button data-show="moves" aria-expanded="false">顯示名稱</button></div>
+        <p class="answer" data-answer="moves" hidden></p>
+      </div>
+    </div>
+    <aside class="notes"><p><strong>12–20 分鐘</strong>。動作 A、B 各約兩分半鐘，動作 C 約三分鐘。每次先讓全班做，再請一名學生用「哪一段、哪個關節、哪個方向」描述，最後核對名稱。肩外展時保持軀幹直立，手臂向側方抬至大約肩高即可。伸膝時大腿保持在椅面上。</p></aside>
+  </section>
+
+  <section class="slide" data-title="同桌練習與投影畫圖">
+    <header><p class="kicker">同桌練習 · 交換角色</p><h2>如何用箭嘴表示伸膝？</h2></header>
+    <div class="split">
+      <figure class="board img-frame contain">
+        <canvas width="1000" height="610" data-art="practice" data-no-swipe role="img" aria-label="伸膝前後的側面練習圖。可用滑鼠或觸控標記，也可按顯示示範畫法查看答案。"></canvas>
+        <figcaption><span>實線為起始姿勢 · 虛線為完成姿勢</span><span>側面觀</span></figcaption>
+      </figure>
+      <div class="text-column">
+        <ol class="tasks">
+          <li>一人坐着慢慢伸膝。</li>
+          <li>同桌指出膝關節和大致穩定的大腿，再用手指在空中比劃小腿的移動方向。</li>
+          <li>交換角色，選一組到屏幕前指圖解釋。</li>
+        </ol>
+        <div class="controls"><button data-clear>清除筆跡</button><button data-show="practice" aria-expanded="false">顯示示範畫法</button></div>
+        <p class="answer" data-answer="practice" hidden>圈出膝關節。大腿大致保持穩定，小腿向前上方轉動。</p>
+        <p class="assist">可用滑鼠或手指直接在投影圖上畫。</p>
+      </div>
+    </div>
+    <aside class="notes"><p><strong>20–27 分鐘</strong>。首一分鐘交代角色，兩人各練習約一分鐘，再請一組口述。按學生口述在圖上圈膝、標大腿、由實線向虛線畫箭嘴。按「顯示示範畫法」核對，請全班用一句話重述。</p></aside>
+  </section>
+
+  <section class="slide" data-title="個別檢查">
+    <header><p class="kicker">個別檢查</p><h2>看圖說出這個動作</h2></header>
+    <div class="split">
+      <figure class="board img-frame contain">
+        <canvas width="1000" height="610" data-art="check" role="img" aria-label="正面人物示意圖，手臂由身旁抬向側方，實線為起始姿勢，虛線為完成姿勢"></canvas>
+        <figcaption><span>實線為起始姿勢 · 虛線為完成姿勢</span><span>正面觀</span></figcaption>
+      </figure>
+      <div class="text-column">
+        <p class="prompt">先自己想，再向同桌說。哪裏大致穩定？哪一段在甚麼關節、向哪個方向移動？</p>
+        <p class="sentence">＿＿大致保持穩定，＿＿在＿＿關節向＿＿移動。</p>
+        <div class="controls"><button data-show="check" aria-expanded="false">核對答案</button></div>
+        <div class="answer" data-answer="check" hidden>
+          <p><b>肩外展</b>　軀幹大致保持穩定，上臂在肩關節向側方抬起。</p>
+          <p class="bridge">下星期再想，肌肉附着在哪裏，才能帶動這段骨？</p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes"><p><strong>27–30 分鐘</strong>。留約三十秒獨立觀察，接着同桌互答。抽問一名學生，用紅色箭嘴核對方向。聽學生能否辨認關節、骨段和方向，記下下星期要重溫的一項。</p></aside>
+  </section>
+</main>
+<nav class="control-dock" aria-label="簡報控制">
+  <button type="button" data-nav="prev" aria-label="上一頁">← <span>上一頁</span></button>
+  <output class="slide-number" data-current="1" data-total="7" aria-label="頁碼"></output>
+  <button type="button" data-nav="next" aria-label="下一頁"><span>下一頁</span> →</button>
+  <button type="button" data-nav="notes" aria-label="教學提示">教學提示</button>
+  <button type="button" data-nav="fullscreen" aria-label="全螢幕">全螢幕</button>
+</nav>
+
+<!-- HTML PPT Studio
+MIT License
+
+Copyright (c) 2026 lewis <sudolewis@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<script>
+(() => {
+  'use strict';
+
+  const palette={
+    paper:'#efeee2', ink:'#2e5146', outline:'#776e50', bone:'#dfce9e',
+    bright:'#f5e9c5', rust:'#a0412e', teal:'#236d5e', muted:'#778d7d',
+    guide:'#c7cdb9', wash:'#e8e9d8', blue:'#197c86'
+  };
+  const font='"PingFang HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif';
+  const q=(root,selector)=>root.querySelector(selector);
+  const all=(root,selector)=>Array.from(root.querySelectorAll(selector));
+  const state={bone:'', move:'elbow', reveal:new Set(), poses:{elbow:0,moves:0}, strokes:[]};
+  const scenes={};
+  const playback={};
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function trace(ctx,points,color,width,dash=[]){
+    ctx.save();
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.lineCap='round';
+    ctx.lineJoin='round';
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.stroke();
+    ctx.restore();
+  }
+  function oval(ctx,x,y,rx,ry,fill,stroke,width=3){
+    ctx.beginPath();
+    ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+  }
+  function text(ctx,value,x,y,size=31,color=palette.ink,align='left'){
+    ctx.font='700 '+size+'px '+font;
+    ctx.textAlign=align;
+    ctx.textBaseline='middle';
+    ctx.fillStyle=color;
+    ctx.fillText(value,x,y);
+  }
+  function gradient(ctx,from,to){return ctx.createLinearGradient(...from,...to);}
+  function bone(ctx,from,to,width=33,active=false){
+    const [ax,ay]=from,[bx,by]=to;
+    const dx=bx-ax,dy=by-ay;
+    const length=Math.hypot(dx,dy);
+    ctx.save();
+    ctx.translate(ax,ay);
+    ctx.rotate(Math.atan2(dy,dx));
+    const tone=gradient(ctx,[0,-width/2],[0,width/2]);
+    tone.addColorStop(0,active?'#f6d7ab':palette.bright);
+    tone.addColorStop(.56,active?'#eeb384':palette.bone);
+    tone.addColorStop(1,active?'#cb7b56':'#bdab79');
+    ctx.beginPath();
+    ctx.moveTo(0,-width*.49);
+    ctx.bezierCurveTo(width*.53,-width*.53,length*.22,-width*.33,length*.48,-width*.31);
+    ctx.bezierCurveTo(length*.8,-width*.28,length-width*.24,-width*.52,length,-width*.47);
+    ctx.bezierCurveTo(length+width*.65,-width*.5,length+width*.69,width*.49,length,width*.48);
+    ctx.bezierCurveTo(length-width*.35,width*.52,length*.69,width*.33,length*.47,width*.31);
+    ctx.bezierCurveTo(length*.23,width*.29,width*.6,width*.5,0,width*.49);
+    ctx.bezierCurveTo(-width*.63,width*.53,-width*.66,-width*.49,0,-width*.49);
+    ctx.fillStyle=tone;
+    ctx.fill();
+    ctx.lineWidth=active?4:3;
+    ctx.strokeStyle=active?palette.rust:palette.outline;
+    ctx.stroke();
+    trace(ctx,[[width*.25,-width*.25],[length*.38,-width*.15],[length*.76,-width*.18]],'#fff6d6',Math.max(1,width*.08));
+    ctx.restore();
+  }
+  function label(ctx,value,anchor,elbow,end,color=palette.teal,side='left'){
+    trace(ctx,[anchor,elbow,end],color,2.6);
+    oval(ctx,...anchor,4,4,palette.paper,color,2.6);
+    text(ctx,value,end[0]+(side==='left'?10:-10),end[1],30,color,side);
+  }
+  function joint(ctx,point,highlight=false){
+    oval(ctx,...point,highlight?23:13,highlight?23:13,palette.paper,highlight?palette.rust:palette.outline,highlight?5:3);
+    oval(ctx,...point,4,4,highlight?palette.rust:palette.teal);
+  }
+  function at([x,y],radius,angle){return [x+radius*Math.cos(angle),y+radius*Math.sin(angle)];}
+  function arrow(ctx,points,color=palette.rust){
+    trace(ctx,points,color,7);
+    const tip=points.at(-1),before=points.at(-2);
+    const angle=Math.atan2(tip[1]-before[1],tip[0]-before[0]);
+    const wings=[at(tip,25,angle+2.57),tip,at(tip,25,angle-2.57)];
+    trace(ctx,wings,color,7);
+  }
+  function rotationArrow(ctx,pivot,radius,from,to){
+    const points=Array.from({length:32},(_,i)=>at(pivot,radius,from+(to-from)*i/31));
+    arrow(ctx,points);
+  }
+  function ghost(ctx,from,to){
+    trace(ctx,[from,to],palette.muted,22,[12,15]);
+    oval(ctx,...to,11,11,palette.paper,palette.muted,4);
+  }
+  function guide(ctx,center,radiusX,radiusY){
+    oval(ctx,...center,radiusX,radiusY,palette.wash);
+    ctx.save();
+    ctx.setLineDash([2,10]);
+    oval(ctx,...center,radiusX+14,radiusY+13,null,palette.guide,2);
+    ctx.restore();
+  }
+
+  function elbow(ctx,{pose=0,marks=false,cover=false}={}){
+    const shoulder=[379,132],pivot=[410,340];
+    const start=1.07,end=-1.12,radius=213;
+    const wrist=at(pivot,radius,start+(end-start)*pose);
+    guide(ctx,[478,304],325,258);
+    trace(ctx,[[331,125],[308,174],[302,352],[284,480]],'#b7c6b3',21);
+    oval(ctx,356,116,47,44,'#c7d8c3','#96af9c',3);
+    if(cover)ghost(ctx,pivot,at(pivot,radius,start));
+    bone(ctx,shoulder,[406,326],52);
+    bone(ctx,[pivot[0],pivot[1]+5],wrist,40,cover);
+    joint(ctx,pivot,marks||cover);
+    oval(ctx,...wrist,15,15,palette.bright,palette.outline,3);
+    if(cover||marks)rotationArrow(ctx,pivot,259,start-.08,end+.12);
+    if(marks && !cover){
+      label(ctx,'上臂',[391,224],[271,227],[163,227],palette.teal,'right');
+      label(ctx,'肘關節',pivot,[263,373],[166,373],palette.rust,'right');
+      label(ctx,'前臂',[(pivot[0]+wrist[0])/2,(pivot[1]+wrist[1])/2],[738,357],[811,357]);
+    }
+  }
+
+  function shoulder(ctx,{pose=0,marks=false,compare=false}={}){
+    const pivot=[587,226],start=1.34,end=.02,radius=163;
+    const hand=at(pivot,radius,start+(end-start)*pose);
+    guide(ctx,[500,304],352,255);
+    oval(ctx,469,111,48,54,'#d5dfc8','#9eb5a4',4);
+    ctx.beginPath();
+    ctx.moveTo(451,164);ctx.quadraticCurveTo(442,192,410,197);
+    ctx.quadraticCurveTo(369,201,350,230);ctx.lineTo(382,414);
+    ctx.quadraticCurveTo(466,438,552,414);ctx.lineTo(590,230);
+    ctx.quadraticCurveTo(562,200,525,197);ctx.quadraticCurveTo(496,185,488,165);
+    ctx.closePath();ctx.fillStyle='#cbdac6';ctx.fill();
+    ctx.strokeStyle='#91ad9c';ctx.lineWidth=4;ctx.stroke();
+    trace(ctx,[[469,223],[469,381]],'#a2b7a5',3,[9,11]);
+    const far=[352,226];
+    bone(ctx,far,[306,365],34);
+    bone(ctx,[306,370],[275,500],28);
+    if(compare){
+      const finalElbow=at(pivot,radius,end);
+      ghost(ctx,pivot,finalElbow);
+      ghost(ctx,finalElbow,at(finalElbow,153,end));
+    }
+    bone(ctx,pivot,hand,41,marks);
+    bone(ctx,hand,at(hand,153,start+(end-start)*pose),32);
+    if(!compare||marks)joint(ctx,pivot,marks);
+    if(marks){
+      rotationArrow(ctx,pivot,214,start-.11,end+.14);
+      label(ctx,'肩關節',pivot,[622,152],[715,152],palette.rust);
+    }
+  }
+
+  function knee(ctx,{pose=0,marks=false,compare=false}={}){
+    const pivot=[611,279],start=1.46,end=.09,radius=218;
+    const foot=at(pivot,radius,start+(end-start)*pose);
+    guide(ctx,[513,304],382,255);
+    trace(ctx,[[241,209],[266,371],[459,371]],'#afac90',18);
+    trace(ctx,[[272,373],[248,537]],'#afac90',11);
+    trace(ctx,[[445,373],[469,537]],'#afac90',11);
+    oval(ctx,338,107,41,44,'#d1dec8','#96ae9f',4);
+    trace(ctx,[[332,156],[342,184],[369,337]],'#afc7b7',61);
+    trace(ctx,[[343,190],[409,247],[471,251]],'#afc7b7',28);
+    bone(ctx,[383,310],[600,279],56);
+    if(compare)ghost(ctx,pivot,at(pivot,radius,end));
+    bone(ctx,pivot,foot,40,marks);
+    if(!compare||marks)joint(ctx,pivot,marks);
+    oval(ctx,...foot,16,16,palette.bright,palette.outline,3);
+    if(marks){
+      rotationArrow(ctx,pivot,265,start-.13,end+.15);
+      label(ctx,'膝關節',pivot,[658,175],[708,175],palette.rust);
+      label(ctx,'大腿大致穩定',[494,299],[464,431],[359,431],palette.teal,'right');
+    }
+  }
+
+  function skeleton(ctx){
+    guide(ctx,[500,306],230,262);
+    oval(ctx,500,94,37,44,palette.bright,palette.outline,3);
+    oval(ctx,487,94,7,8,'#a2956d');
+    oval(ctx,513,94,7,8,'#a2956d');
+    trace(ctx,[[486,118],[500,123],[514,118]],palette.outline,2);
+    bone(ctx,[500,139],[500,310],18);
+    oval(ctx,500,324,54,27,palette.bone,palette.outline,3);
+    oval(ctx,480,327,9,9,palette.wash,palette.outline,2);
+    oval(ctx,520,327,9,9,palette.wash,palette.outline,2);
+    [173,194,215,236,257].forEach((y,i)=>{
+      ctx.beginPath();ctx.ellipse(500,y,70-i*5,15,0,0,Math.PI*2);
+      ctx.strokeStyle=palette.outline;ctx.lineWidth=9;ctx.stroke();
+      ctx.strokeStyle=palette.bone;ctx.lineWidth=5;ctx.stroke();
+    });
+    for(const side of [-1,1]){
+      const x=offset=>500+side*offset;
+      bone(ctx,[x(10),160],[x(87),171],14);
+      bone(ctx,[x(87),175],[x(115),267],24,side===1&&state.bone==='humerus');
+      bone(ctx,[x(111),273],[x(121),355],11);
+      bone(ctx,[x(122),272],[x(133),353],10);
+      oval(ctx,x(131),365,12,16,palette.bright,palette.outline,2);
+      bone(ctx,[x(39),343],[x(45),446],30,side===1&&state.bone==='femur');
+      bone(ctx,[x(41),453],[x(43),544],24,side===1&&state.bone==='tibia');
+      bone(ctx,[x(57),458],[x(59),536],9);
+      oval(ctx,x(45),446,10,10,palette.bright,palette.outline,2);
+      bone(ctx,[x(41),553],[x(64),566],18);
+    }
+    const pins={
+      humerus:['肱骨',[604,224],[666,203],[732,203]],
+      femur:['股骨',[544,395],[643,380],[732,380]],
+      tibia:['脛骨',[542,505],[635,510],[732,510]]
+    };
+    if(state.bone){const [name,pivot,bend,finish]=pins[state.bone];label(ctx,name,pivot,bend,finish,palette.rust);}
+  }
+
+  function ends(ctx){
+    guide(ctx,[503,307],329,253);
+    const upper=[415,157],lower=[573,463];
+    bone(ctx,[352,117],[405,157],29);
+    bone(ctx,upper,lower,70);
+    bone(ctx,[585,482],[666,545],26);
+    bone(ctx,[571,489],[641,561],21);
+    const revealed=state.reveal.has('ends');
+    joint(ctx,upper,revealed);
+    joint(ctx,lower,revealed);
+    label(ctx,revealed?'A　近端':'A',upper,[308,168],[205,168],palette.teal,'right');
+    label(ctx,revealed?'B　遠端':'B',lower,[677,439],[759,439],palette.rust);
+    text(ctx,'肩關節附近',542,132,28);
+    text(ctx,'肘關節附近',419,532,28,palette.ink,'right');
+  }
+
+  const moveDetails={
+    elbow:{
+      task:'上臂貼近身旁，屈肘讓手靠近肩部。',
+      answer:'屈肘　上臂大致保持穩定，前臂在肘關節屈曲。',
+      caption:'側面觀 · 手臂',draw:elbow
+    },
+    shoulder:{
+      task:'軀幹保持直立，將一側手臂向側方抬至大約肩高。',
+      answer:'肩外展　軀幹大致保持穩定，上臂在肩關節向側方抬起。',
+      caption:'正面觀 · 肩部',draw:shoulder
+    },
+    knee:{
+      task:'坐在椅上，大腿貼近椅面，慢慢把一側膝關節伸直。',
+      answer:'伸膝　大腿大致保持穩定，小腿在膝關節向前上方轉動。',
+      caption:'側面觀 · 下肢',draw:knee
+    }
+  };
+
+  const drawings={
+    cover:ctx=>elbow(ctx,{pose:1,cover:true}),
+    elbow:ctx=>elbow(ctx,{pose:state.poses.elbow,marks:state.reveal.has('elbow')}),
+    skeleton,
+    ends,
+    moves:ctx=>moveDetails[state.move].draw(ctx,{pose:state.poses.moves,marks:state.reveal.has('moves')}),
+    practice:ctx=>{
+      knee(ctx,{marks:state.reveal.has('practice'),compare:true});
+      state.strokes.forEach(points=>trace(ctx,points,palette.blue,7));
+    },
+    check:ctx=>shoulder(ctx,{compare:true,marks:state.reveal.has('check')})
+  };
+
+  function paint(name){
+    const ctx=scenes[name];
+    ctx.clearRect(0,0,1000,610);
+    drawings[name](ctx);
+  }
+  function setupCanvas(canvas){
+    // Draw at twice the diagram coordinates for a clean high-resolution projection.
+    canvas.width=2000;canvas.height=1220;
+    const ctx=canvas.getContext('2d');
+    ctx.scale(2,2);
+    scenes[canvas.dataset.art]=ctx;
+    paint(canvas.dataset.art);
+  }
+  function showAnswer(button,shown){
+    const key=button.dataset.show;
+    q(button.closest('.slide'),'[data-answer="'+key+'"]').hidden=!shown;
+    if(shown)state.reveal.add(key);
+    else state.reveal.delete(key);
+    button.setAttribute('aria-expanded',String(shown));
+    button.textContent=shown?'隱藏答案':button.dataset.originalLabel;
+    paint(key);
+  }
+  function animate(name,button){
+    cancelAnimationFrame(playback[name]);
+    button.textContent='重播動作';
+    state.poses[name]=0;
+    paint(name);
+    if(reducedMotion.matches){
+      state.poses[name]=1;
+      paint(name);
+      return;
+    }
+    const start=performance.now();
+    function frame(now){
+      const amount=Math.min(1,(now-start)/1150);
+      state.poses[name]=amount*amount*(3-2*amount);
+      paint(name);
+      if(amount<1)playback[name]=requestAnimationFrame(frame);
+    }
+    playback[name]=requestAnimationFrame(frame);
+  }
+  function setupInteractions(deck){
+    all(deck,'[data-play]').forEach(button=>{
+      const art=q(button.closest('.slide'),'canvas').dataset.art;
+      button.addEventListener('click',()=>animate(art,button));
+    });
+    all(deck,'[data-show]').forEach(button=>{
+      button.dataset.originalLabel=button.textContent;
+      button.addEventListener('click',()=>showAnswer(button,!state.reveal.has(button.dataset.show)));
+    });
+    const messages={
+      humerus:'肱骨　位於上臂，上端靠近肩，下端靠近肘。',
+      femur:'股骨　位於大腿，上端靠近髖，下端靠近膝。',
+      tibia:'脛骨　是小腿較粗、較靠內側的一塊長骨。'
+    };
+    const bones=all(deck,'[data-bone]');
+    bones.forEach(button=>button.addEventListener('click',()=>{
+      state.bone=button.dataset.bone;
+      bones.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      const information=q(deck,'[data-bone-info]');
+      information.textContent=messages[state.bone];
+      information.hidden=false;
+      paint('skeleton');
+    }));
+    const options=all(deck,'[data-move]');
+    const moveAnswer=q(deck,'[data-answer="moves"]');
+    moveAnswer.textContent=moveDetails.elbow.answer;
+    options.forEach(button=>button.addEventListener('click',()=>{
+      state.move=button.dataset.move;
+      const detail=moveDetails[state.move],slide=button.closest('.slide');
+      cancelAnimationFrame(playback.moves);
+      state.poses.moves=0;
+      options.forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+      q(slide,'[data-move-task]').textContent=detail.task;
+      q(slide,'[data-move-caption]').textContent=detail.caption;
+      q(slide,'[data-play]').textContent='播放動作';
+      moveAnswer.textContent=detail.answer;
+      showAnswer(q(slide,'[data-show="moves"]'),false);
+    }));
+  }
+  function setupDrawing(deck){
+    const canvas=q(deck,'canvas[data-art="practice"]');
+    let pointer=null,current=null;
+    function position(event){
+      const rect=canvas.getBoundingClientRect();
+      return [(event.clientX-rect.left)*1000/rect.width,(event.clientY-rect.top)*610/rect.height];
+    }
+    canvas.addEventListener('pointerdown',event=>{
+      if(pointer!==null||event.button!==0)return;
+      pointer=event.pointerId;
+      canvas.setPointerCapture(pointer);
+      const point=position(event);
+      current=[point,[point[0]+.1,point[1]]];
+      state.strokes.push(current);
+      paint('practice');
+    });
+    canvas.addEventListener('pointermove',event=>{
+      if(event.pointerId!==pointer)return;
+      current.push(position(event));
+      paint('practice');
+    });
+    canvas.addEventListener('lostpointercapture',()=>{pointer=null;current=null;});
+    q(deck,'[data-clear]').addEventListener('click',()=>{
+      state.strokes.length=0;
+      paint('practice');
+    });
+  }
+  function init(){
+    const deck=document.querySelector('.deck');
+    all(deck,'canvas[data-art]').forEach(setupCanvas);
+    setupInteractions(deck);
+    setupDrawing(deck);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
+</script>
+<script>
+/* html-ppt :: runtime.js
+ * Keyboard-driven deck runtime. Zero dependencies.
+ *
+ * Features:
+ *   ← → / space / PgUp PgDn / Home End  navigation
+ *   F  fullscreen
+ *   S  presenter mode (opens a NEW WINDOW with current/next slide preview + notes + timer)
+ *       The original window stays as audience view, synced via BroadcastChannel.
+ *       Slide previews use CSS transform:scale() at design resolution for pixel-perfect layout.
+ *   N  quick notes overlay (bottom drawer)
+ *   O  slide overview grid
+ *   T  cycle themes (reads data-themes on <html> or <body>)
+ *   A  cycle demo animation on current slide
+ *   URL hash #/N  deep-link to slide N (1-based)
+ *   Progress bar auto-managed
+ */
+(function () {
+  'use strict';
+
+  const ANIMS = ['fade-up','fade-down','fade-left','fade-right','rise-in','drop-in',
+    'zoom-pop','blur-in','glitch-in','typewriter','neon-glow','shimmer-sweep',
+    'gradient-flow','stagger-list','counter-up','path-draw','parallax-tilt',
+    'card-flip-3d','cube-rotate-3d','page-turn-3d','perspective-zoom',
+    'marquee-scroll','kenburns','confetti-burst','spotlight','morph-shape','ripple-reveal'];
+
+  /* Every class the runtime treats as speaker notes. base.css hides the same
+   * set from the audience — if you add one here, add it there too. */
+  const NOTE_SEL = '.notes, aside.notes, .speaker-notes';
+
+  function ready(fn){ if(document.readyState!='loading')fn(); else document.addEventListener('DOMContentLoaded',fn);}
+
+  /* ========== Parse URL for preview-only mode ==========
+   * When loaded as iframe.src = "index.html?preview=3", runtime enters a
+   * locked single-slide mode: only slide N is visible, no chrome, no keys,
+   * no hash updates. This is how the presenter window shows pixel-perfect
+   * previews — by loading the actual deck file in an iframe and telling it
+   * to display only a specific slide.
+   */
+  function getPreviewIdx() {
+    const m = /[?&]preview=(\d+)/.exec(location.search || '');
+    return m ? parseInt(m[1], 10) - 1 : -1;
+  }
+
+  /* ========== Design-canvas fit (issue #20) ==========
+   * Slides are authored against a fixed canvas (1920x1080 by default). The
+   * canvas is scaled — never reflowed — to fit whatever viewport it lands in,
+   * so the browser view, the presenter preview, the overview thumbnail and a
+   * headless PNG render are all the same picture.
+   *
+   * Opt out with <body data-fit="fluid">. Override the canvas per deck with
+   * <div class="deck" data-w="1080" data-h="1440"> (e.g. a 3:4 小红书 post).
+   */
+  function initCanvasFit(deck) {
+    if (document.body.getAttribute('data-fit') === 'fluid') return;
+
+    const w = parseInt(deck.getAttribute('data-w'), 10) || 1920;
+    const h = parseInt(deck.getAttribute('data-h'), 10) || 1080;
+    deck.style.setProperty('--deck-w', w + 'px');
+    deck.style.setProperty('--deck-h', h + 'px');
+
+    function fit() {
+      const scale = Math.min(window.innerWidth / w, window.innerHeight / h);
+      deck.style.setProperty('--deck-scale', String(scale));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    /* Webfonts can land after first paint; re-fit once they do. */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit).catch(function(){});
+  }
+
+  ready(function () {
+    const deck = document.querySelector('.deck');
+    if (!deck) return;
+    const slides = Array.from(deck.querySelectorAll('.slide'));
+    if (!slides.length) return;
+
+    initCanvasFit(deck);
+
+    /* ===== custom logo (issue #11) =====
+     * Deliberately initialised BEFORE the preview-mode branch below: the
+     * presenter's "pixel-perfect" preview is the audience view, so it has to
+     * carry the logo too. A hand-authored <img class="deck-logo"> is left
+     * exactly where it is — base.css styles both paths identically, so a deck
+     * can have a logo with runtime.js absent entirely.
+     */
+    const logoEl = (function initLogo(){
+      const attr = (n) => document.body.getAttribute(n) || document.documentElement.getAttribute(n);
+      let el = deck.querySelector(':scope > .deck-logo');
+      if (!el) {
+        const src = attr('data-logo');
+        if (!src) return null;
+        el = document.createElement('img');
+        el.className = 'deck-logo';
+        el.src = src;
+        el.alt = attr('data-logo-alt') || '';
+        deck.appendChild(el);
+      }
+      if (!el.hasAttribute('data-pos')) {
+        el.setAttribute('data-pos', attr('data-logo-position') || 'top-right');
+      }
+      /* Custom props go on .deck, not on the element: the element inherits
+         them, and the print rules (which paint the logo per page on
+         .slide::after) can read them too. An inline --logo-* on a
+         hand-authored element wins for the element, so mirror it up. */
+      const mirror = (attrName, prop) => {
+        const v = (attrName && attr(attrName)) || el.style.getPropertyValue(prop);
+        if (v) deck.style.setProperty(prop, v.trim());
+      };
+      mirror('data-logo-size', '--logo-size');
+      mirror('data-logo-opacity', '--logo-opacity');
+      mirror(null, '--logo-inset-x');
+      mirror(null, '--logo-inset-y');
+
+      /* Print can't use the element itself — see the @media print note in
+         base.css. Hand the URL and the corner to the per-page painter.
+         Use el.src, not getAttribute('src'): a relative url() inside a custom
+         property is resolved against the stylesheet that *uses* the var()
+         (assets/base.css), not against the deck, so it must be absolute. */
+      const src = el.src;
+      if (src) {
+        deck.style.setProperty('--logo-print', 'url("' + src.replace(/["\\]/g, '\\$&') + '")');
+        deck.setAttribute('data-logo-print', el.getAttribute('data-pos'));
+      }
+      return el;
+    })();
+
+    /* Per-slide opt-out: <section class="slide" data-no-logo> — covers and
+       full-bleed image slides usually carry their own branding. */
+    function syncLogo(slide){
+      if (!logoEl) return;
+      logoEl.style.display = (slide && slide.hasAttribute('data-no-logo')) ? 'none' : '';
+    }
+
+    const previewOnlyIdx = getPreviewIdx();
+    const isPreviewMode = previewOnlyIdx >= 0 && previewOnlyIdx < slides.length;
+
+    /* ===== Preview-only mode: show one slide, hide everything else ===== */
+    if (isPreviewMode) {
+      function showSlide(i) {
+        slides.forEach((s, j) => {
+          const active = (j === i);
+          s.classList.toggle('is-active', active);
+        s.inert = !active;
+          s.style.display = active ? '' : 'none';
+          if (active) {
+            s.style.opacity = '1';
+            s.style.transform = 'none';
+            s.style.pointerEvents = 'auto';
+          }
+        });
+      }
+      showSlide(previewOnlyIdx);
+      syncLogo(slides[previewOnlyIdx]);
+      /* Hide chrome that the presenter shouldn't see in preview */
+      const hideSel = '.control-dock, .progress-bar, .notes-overlay, .overview, ' + NOTE_SEL;
+      document.querySelectorAll(hideSel).forEach(el => { el.style.display = 'none'; });
+      document.documentElement.setAttribute('data-preview', '1');
+      document.body.setAttribute('data-preview', '1');
+      /* Auto-detect theme base path for theme switching in preview mode */
+      function getPreviewThemeBase() {
+        const base = document.documentElement.getAttribute('data-theme-base');
+        if (base) return base;
+        const tl = document.getElementById('theme-link');
+        if (tl) {
+          const raw = tl.getAttribute('href') || '';
+          const ls = raw.lastIndexOf('/');
+          if (ls >= 0) return raw.substring(0, ls + 1);
+        }
+        return 'assets/themes/';
+      }
+      const previewThemeBase = getPreviewThemeBase();
+
+      /* Listen for postMessage from parent presenter window:
+       *  - preview-goto: switch visible slide WITHOUT reloading
+       *  - preview-theme: switch theme CSS link to match audience window */
+      window.addEventListener('message', function(e) {
+        if (!e.data) return;
+        if (e.data.type === 'preview-goto') {
+          const n = parseInt(e.data.idx, 10);
+          if (n >= 0 && n < slides.length) { showSlide(n); syncLogo(slides[n]); }
+        } else if (e.data.type === 'preview-theme' && e.data.name) {
+          let link = document.getElementById('theme-link');
+          if (!link) {
+            link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.id = 'theme-link';
+            document.head.appendChild(link);
+          }
+          link.href = previewThemeBase + e.data.name + '.css';
+          document.documentElement.setAttribute('data-theme', e.data.name);
+        }
+      });
+      /* Signal to parent that preview iframe is ready */
+      try { window.parent && window.parent.postMessage({ type: 'preview-ready' }, '*'); } catch(e) {}
+      return;
+    }
+
+    let idx = 0;
+    const total = slides.length;
+
+    /* ===== BroadcastChannel for presenter sync ===== */
+    const CHANNEL_NAME = 'html-ppt-presenter-' + location.pathname;
+    let bc;
+    try { bc = new BroadcastChannel(CHANNEL_NAME); } catch(e) { bc = null; }
+
+    // Are we running inside the presenter popup? (legacy flag, now unused)
+    const isPresenterWindow = false;
+
+    /* ===== progress bar ===== */
+    let bar = document.querySelector('.progress-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'progress-bar';
+      bar.innerHTML = '<span></span>';
+      document.body.appendChild(bar);
+    }
+    const barFill = bar.querySelector('span');
+
+    /* ===== notes overlay (N key) ===== */
+    let notes = document.querySelector('.notes-overlay');
+    if (!notes) {
+      notes = document.createElement('div');
+      notes.className = 'notes-overlay';
+      document.body.appendChild(notes);
+    }
+
+    /* ===== overview grid (O key) ===== */
+    let overview = document.querySelector('.overview');
+    if (!overview) {
+      overview = document.createElement('div');
+      overview.className = 'overview';
+      slides.forEach((s, i) => {
+        const t = document.createElement('div');
+        t.className = 'thumb';
+        // Force 16:9 aspect ratio robustly
+        t.style.padding = '0 0 56.25% 0';
+        t.style.height = '0';
+        t.style.position = 'relative';
+        t.style.overflow = 'hidden';
+
+        const title = s.getAttribute('data-title') ||
+          (s.querySelector('h1,h2,h3')||{}).textContent || ('Slide '+(i+1));
+        
+        // Create a container for the mini-slide
+        const mini = document.createElement('div');
+        mini.className = 'mini-slide';
+        mini.style.position = 'absolute';
+        mini.style.top = '0';
+        mini.style.left = '0';
+        mini.style.width = '1920px';
+        mini.style.height = '1080px';
+        mini.style.transformOrigin = 'top left';
+        mini.style.pointerEvents = 'none';
+        mini.style.background = 'var(--bg)';
+        
+        // Clone the slide content
+        const clone = s.cloneNode(true);
+        clone.className = 'slide is-active'; // force active styles
+        clone.style.position = 'absolute';
+        clone.style.inset = '0';
+        clone.style.transform = 'none';
+        clone.style.opacity = '1';
+        clone.style.padding = '72px 96px'; // ensure padding is kept
+        
+        clone.inert = true;
+        const originalCanvases = s.querySelectorAll('canvas');
+        clone.querySelectorAll('canvas').forEach((canvas,index)=>canvas.getContext('2d').drawImage(originalCanvases[index],0,0));
+        mini.appendChild(clone);
+        t.appendChild(mini);
+
+        // Add the number and title overlay
+        const overlay = document.createElement('div');
+        overlay.style.position = 'absolute';
+        overlay.style.inset = '0';
+        overlay.style.background = 'linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.8) 100%)';
+        overlay.style.color = '#fff';
+        overlay.style.zIndex = '10';
+        overlay.style.pointerEvents = 'none';
+        
+        const n = document.createElement('div');
+        n.className = 'n';
+        n.textContent = i + 1;
+        n.style.position = 'absolute';
+        n.style.top = '12px';
+        n.style.left = '16px';
+        n.style.fontWeight = '700';
+        n.style.fontSize = '16px';
+        n.style.color = '#fff';
+        n.style.textShadow = '0 1px 4px rgba(0,0,0,0.8)';
+        
+        const text = document.createElement('div');
+        text.className = 't';
+        text.textContent = title.trim().slice(0,80);
+        text.style.position = 'absolute';
+        text.style.bottom = '12px';
+        text.style.left = '16px';
+        text.style.right = '16px';
+        text.style.fontWeight = '600';
+        text.style.fontSize = '14px';
+        text.style.color = '#fff';
+        text.style.textShadow = '0 1px 4px rgba(0,0,0,0.8)';
+        
+        overlay.appendChild(n);
+        overlay.appendChild(text);
+        t.appendChild(overlay);
+
+        t.addEventListener('click', () => { go(i); toggleOverview(false); });
+        overview.appendChild(t);
+      });
+      document.body.appendChild(overview);
+    }
+
+    const prevButton=document.querySelector('[data-nav="prev"]');
+    const nextButton=document.querySelector('[data-nav="next"]');
+    const notesButton=document.querySelector('[data-nav="notes"]');
+    prevButton.onclick=()=>go(idx-1);
+    nextButton.onclick=()=>go(idx+1);
+    notesButton.onclick=()=>toggleNotes();
+    document.querySelector('[data-nav="fullscreen"]').onclick=()=>fullscreen();
+
+    /* ===== navigation ===== */
+    function go(n, fromRemote){
+      n = Math.max(0, Math.min(total-1, n));
+      slides.forEach((s,i) => {
+        s.classList.toggle('is-active', i===n);
+        s.inert = i!==n;
+        s.classList.toggle('is-prev', i<n);
+      });
+      const moved = n !== idx;
+      idx = n;
+      prevButton.disabled = n === 0;
+      nextButton.disabled = n === total-1;
+      if (moved && matchMedia('(max-width:700px) and (orientation:portrait)').matches) window.scrollTo(0,0);
+      syncLogo(slides[n]);
+      barFill.style.width = ((n+1)/total*100)+'%';
+      const numEl = document.querySelector('.slide-number');
+      if (numEl) { numEl.setAttribute('data-current', n+1); numEl.setAttribute('data-total', total); }
+
+      // notes (bottom overlay)
+      const note = slides[n].querySelector(NOTE_SEL);
+      notes.innerHTML = note ? note.innerHTML : '';
+
+      // hash
+      const hashTarget = '#/'+(n+1);
+      if (location.hash !== hashTarget && !isPresenterWindow) {
+        history.replaceState(null,'', hashTarget);
+      }
+
+      // re-trigger entry animations
+      slides[n].querySelectorAll('[data-anim]').forEach(el => {
+        const a = el.getAttribute('data-anim');
+        el.classList.remove('anim-'+a);
+        void el.offsetWidth;
+        el.classList.add('anim-'+a);
+      });
+
+      // counter-up
+      slides[n].querySelectorAll('.counter').forEach(el => {
+        const target = parseFloat(el.getAttribute('data-to')||el.textContent);
+        const dur = parseInt(el.getAttribute('data-dur')||'1200',10);
+        const start = performance.now();
+        const from = 0;
+        function tick(now){
+          const t = Math.min(1,(now-start)/dur);
+          const v = from + (target-from)*(1-Math.pow(1-t,3));
+          el.textContent = (target % 1 === 0) ? Math.round(v) : v.toFixed(1);
+          if (t<1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+
+      // Broadcast to other window (audience ↔ presenter)
+      if (!fromRemote && bc) {
+        bc.postMessage({ type: 'go', idx: n });
+      }
+    }
+
+    /* ===== listen for remote navigation / theme changes ===== */
+    if (bc) {
+      bc.onmessage = function(e) {
+        if (!e.data) return;
+        if (e.data.type === 'go' && typeof e.data.idx === 'number') {
+          go(e.data.idx, true);
+        } else if (e.data.type === 'theme' && e.data.name) {
+          /* Sync theme across windows */
+          const i = themes.indexOf(e.data.name);
+          if (i >= 0) themeIdx = i;
+          applyTheme(e.data.name);
+        }
+      };
+    }
+
+    function toggleNotes(force){
+      const shown=notes.classList.toggle('open', force!==undefined?force:!notes.classList.contains('open'));
+      notesButton.setAttribute('aria-expanded',String(shown));
+    }
+    function toggleOverview(force){
+      const isOpen = force!==undefined ? force : !overview.classList.contains('open');
+      overview.classList.toggle('open', isOpen);
+      if (isOpen) {
+        requestAnimationFrame(() => {
+          const thumbs = overview.querySelectorAll('.thumb');
+          if (thumbs.length) {
+            const scale = thumbs[0].clientWidth / 1920;
+            overview.querySelectorAll('.mini-slide').forEach(m => {
+              m.style.transform = 'scale(' + scale + ')';
+            });
+          }
+        });
+      }
+    }
+
+    /* ========== PRESENTER MODE — Magnetic-card popup window ========== */
+    /* Opens a new window with 4 draggable, resizable cards:
+     *   CURRENT  — iframe(?preview=N)   pixel-perfect preview of current slide
+     *   NEXT     — iframe(?preview=N+1) pixel-perfect preview of next slide
+     *   SCRIPT   — large speaker notes (逐字稿)
+     *   TIMER    — elapsed timer + page counter + controls
+     * Cards remember position/size in localStorage.
+     * Two windows sync via BroadcastChannel.
+     */
+    let presenterWin = null;
+
+    function openPresenterWindow() {
+      if (presenterWin && !presenterWin.closed) {
+        presenterWin.focus();
+        return;
+      }
+
+      // Build absolute URL of THIS deck file (without hash/query)
+      const deckUrl = location.protocol + '//' + location.host + location.pathname;
+
+      // Collect slide titles + notes (HTML strings)
+      const slideMeta = slides.map((s, i) => {
+        const note = s.querySelector(NOTE_SEL);
+        return {
+          title: s.getAttribute('data-title') ||
+            (s.querySelector('h1,h2,h3')||{}).textContent || ('Slide '+(i+1)),
+          notes: note ? note.innerHTML : ''
+        };
+      });
+
+      /* Capture current theme so presenter previews match the audience */
+      const currentTheme = root.getAttribute('data-theme') || (themes[themeIdx] || '');
+      const presenterHTML = buildPresenterHTML(deckUrl, slideMeta, total, idx, CHANNEL_NAME, currentTheme);
+
+      presenterWin = window.open('', 'html-ppt-presenter', 'width=1280,height=820,menubar=no,toolbar=no');
+      if (!presenterWin) {
+        alert('请允许弹出窗口以使用演讲者视图');
+        return;
+      }
+      presenterWin.document.open();
+      presenterWin.document.write(presenterHTML);
+      presenterWin.document.close();
+    }
+
+    function buildPresenterHTML(deckUrl, slideMeta, total, startIdx, channelName, currentTheme) {
+      /* Notes are authored HTML. Escaping "<" keeps a literal <\/script> in a
+         slide's notes from closing the inline script that carries this JSON —
+         which would kill the whole presenter init. */
+      const embed = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+      const metaJSON = embed(slideMeta);
+      const deckUrlJSON = embed(deckUrl);
+      const channelJSON = embed(channelName);
+      const themeJSON = embed(currentTheme || '');
+      const storageKey = 'html-ppt-presenter:' + location.pathname;
+
+      // Build the document as a single template string for clarity
+      return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Presenter View</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #1a1d24;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(88,166,255,.04), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(188,140,255,.04), transparent 50%);
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+  }
+  /* Stage: positioned area where cards live */
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+
+  /* Magnetic card */
+  .pcard {
+    position: absolute;
+    background: #0d1117;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.02);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    min-width: 180px; min-height: 100px;
+    transition: box-shadow .2s, border-color .2s;
+  }
+
+  /* Default geometry. The cards used to get position and size ONLY from
+     applyLayout(), which runs at the very end of the init — so anything that
+     stopped that script (a blocked inline script under CSP, a stale layout in
+     localStorage, any throw in the wiring above it) left four cards collapsed
+     on top of each other and just the hint bar visible (#14). These rules make
+     the presenter usable with zero JS; applyLayout() overrides them with px. */
+  #card-cur   { left: 16px; top: 16px;
+                width: calc(55% - 24px);  height: calc((100% - 36px) * 0.62 - 16px); }
+  #card-nxt   { left: calc(55% + 8px); top: 16px;
+                width: calc(45% - 24px);  height: calc((100% - 36px) * 0.42 - 16px); }
+  #card-notes { left: calc(55% + 8px); top: calc((100% - 36px) * 0.42 + 8px);
+                width: calc(45% - 24px);  height: calc((100% - 36px) * 0.58 - 16px); }
+  #card-timer { left: 16px; top: calc((100% - 36px) * 0.62 + 8px);
+                width: calc(55% - 24px);  height: calc((100% - 36px) * 0.38 - 16px); }
+
+  .pcard.dragging { box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 2px rgba(88,166,255,.5); border-color: #58a6ff; transition: none; z-index: 9999; }
+  .pcard.resizing { box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 2px rgba(63,185,80,.5); border-color: #3fb950; transition: none; z-index: 9999; }
+  .pcard:hover { border-color: rgba(88,166,255,.3); }
+
+  /* Card header (drag handle) */
+  .pcard-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,.04);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    cursor: move;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .pcard-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot-color, #58a6ff); flex-shrink: 0; }
+  .pcard-title {
+    font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+    font-weight: 700; color: #8b949e; flex: 1;
+  }
+  .pcard-meta { font-size: 11px; color: #6e7681; }
+
+  /* Card body */
+  .pcard-body { flex: 1; position: relative; overflow: hidden; min-height: 0; }
+
+  /* Preview cards (CURRENT/NEXT) — iframe-based pixel-perfect render */
+  .pcard-preview .pcard-body { background: #000; }
+  .pcard-preview iframe {
+    position: absolute; top: 0; left: 0;
+    width: 1920px; height: 1080px;
+    border: none;
+    transform-origin: top left;
+    pointer-events: none;
+    background: transparent;
+  }
+  .pcard-preview .preview-end {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #484f58; font-size: 14px; letter-spacing: .12em;
+  }
+
+  /* Notes card */
+  .pcard-notes .pcard-body {
+    padding: 14px 18px;
+    overflow-y: auto;
+    font-size: 18px; line-height: 1.75;
+    color: #d0d7de;
+    font-family: "Noto Sans SC", -apple-system, sans-serif;
+  }
+  .pcard-notes .pcard-body p { margin: 0 0 .7em 0; }
+  .pcard-notes .pcard-body strong { color: #f0883e; }
+  .pcard-notes .pcard-body em { color: #58a6ff; font-style: normal; }
+  .pcard-notes .pcard-body code {
+    font-family: "SF Mono", monospace; font-size: .9em;
+    background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px;
+  }
+  .pcard-notes .empty { color: #484f58; font-style: italic; }
+
+  /* Timer card */
+  .pcard-timer .pcard-body {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 18px 20px; justify-content: center;
+  }
+  .timer-display {
+    font-family: "SF Mono", "JetBrains Mono", monospace;
+    font-size: 42px; font-weight: 700;
+    color: #3fb950;
+    letter-spacing: .04em;
+    line-height: 1;
+  }
+  .timer-row {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: #8b949e;
+  }
+  .timer-row .label { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: #6e7681; }
+  .timer-row .val { color: #e6edf3; font-weight: 600; font-family: "SF Mono", monospace; }
+  .timer-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .timer-btn {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    color: #e6edf3;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .timer-btn:hover { background: rgba(88,166,255,.15); border-color: #58a6ff; }
+  .timer-btn:active { transform: translateY(1px); }
+
+  /* Resize handle */
+  .pcard-resize {
+    position: absolute; right: 0; bottom: 0;
+    width: 18px; height: 18px;
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,.25) 50%, rgba(255,255,255,.25) 60%, transparent 60%, transparent 70%, rgba(255,255,255,.25) 70%, rgba(255,255,255,.25) 80%, transparent 80%);
+    z-index: 5;
+  }
+  .pcard-resize:hover { background: linear-gradient(135deg, transparent 50%, #58a6ff 50%, #58a6ff 60%, transparent 60%, transparent 70%, #58a6ff 70%, #58a6ff 80%, transparent 80%); }
+
+  /* Bottom hint bar */
+  .hint-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 6px 16px;
+    font-size: 11px; color: #8b949e;
+    display: flex; gap: 18px; align-items: center;
+    z-index: 1000;
+  }
+  .hint-bar kbd {
+    background: rgba(255,255,255,.08);
+    padding: 1px 6px; border-radius: 3px;
+    font-family: "SF Mono", monospace;
+    font-size: 10px;
+    border: 1px solid rgba(255,255,255,.1);
+    color: #e6edf3;
+  }
+  .hint-bar .reset-layout {
+    margin-left: auto;
+    background: transparent; border: 1px solid rgba(255,255,255,.15);
+    color: #8b949e; padding: 3px 10px; border-radius: 4px;
+    font-size: 11px; cursor: pointer; font-family: inherit;
+  }
+  .hint-bar .reset-layout:hover { background: rgba(248,81,73,.15); border-color: #f85149; color: #f85149; }
+
+  body.is-dragging-card * { user-select: none !important; }
+  body.is-dragging-card iframe { pointer-events: none !important; }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div class="pcard pcard-preview" id="card-cur" style="--dot-color:#58a6ff">
+    <div class="pcard-head" data-drag>
+      <span class="pcard-dot"></span>
+      <span class="pcard-title">CURRENT</span>
+      <span class="pcard-meta" id="cur-meta">—</span>
+    </div>
+    <div class="pcard-body"><iframe id="iframe-cur"></iframe></div>
+    <div class="pcard-resize" data-resize></div>
+  </div>
+
+  <div class="pcard pcard-preview" id="card-nxt" style="--dot-color:#bc8cff">
+    <div class="pcard-head" data-drag>
+      <span class="pcard-dot"></span>
+      <span class="pcard-title">NEXT</span>
+      <span class="pcard-meta" id="nxt-meta">—</span>
+    </div>
+    <div class="pcard-body"><iframe id="iframe-nxt"></iframe></div>
+    <div class="pcard-resize" data-resize></div>
+  </div>
+
+  <div class="pcard pcard-notes" id="card-notes" style="--dot-color:#f0883e">
+    <div class="pcard-head" data-drag>
+      <span class="pcard-dot"></span>
+      <span class="pcard-title">SPEAKER SCRIPT · 逐字稿</span>
+    </div>
+    <div class="pcard-body" id="notes-body"></div>
+    <div class="pcard-resize" data-resize></div>
+  </div>
+
+  <div class="pcard pcard-timer" id="card-timer" style="--dot-color:#3fb950">
+    <div class="pcard-head" data-drag>
+      <span class="pcard-dot"></span>
+      <span class="pcard-title">TIMER</span>
+    </div>
+    <div class="pcard-body">
+      <div class="timer-display" id="timer-display">00:00</div>
+      <div class="timer-row">
+        <span class="label">Slide</span>
+        <span class="val" id="timer-count">1 / ${total}</span>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-btn" id="btn-prev">← Prev</button>
+        <button class="timer-btn" id="btn-next">Next →</button>
+        <button class="timer-btn" id="btn-reset">⏱ Reset</button>
+      </div>
+    </div>
+    <div class="pcard-resize" data-resize></div>
+  </div>
+</div>
+
+<div class="hint-bar">
+  <span><kbd>← →</kbd> 翻页</span>
+  <span><kbd>R</kbd> 重置计时</span>
+  <span><kbd>Esc</kbd> 关闭</span>
+  <span style="color:#6e7681">拖动卡片头部移动 · 拖动右下角调整大小</span>
+  <button class="reset-layout" id="reset-layout">重置布局</button>
+</div>
+
+<script>
+(function(){
+  var slideMeta = ${metaJSON};
+  var total = ${total};
+  var idx = ${startIdx};
+  var deckUrl = ${deckUrlJSON};
+  var STORAGE_KEY = ${embed(storageKey)};
+  var bc;
+  try { bc = new BroadcastChannel(${channelJSON}); } catch(e) {}
+
+  var iframeCur = document.getElementById('iframe-cur');
+  var iframeNxt = document.getElementById('iframe-nxt');
+  var notesBody = document.getElementById('notes-body');
+  var curMeta = document.getElementById('cur-meta');
+  var nxtMeta = document.getElementById('nxt-meta');
+  var timerDisplay = document.getElementById('timer-display');
+  var timerCount = document.getElementById('timer-count');
+
+  /* Lay the cards out before anything else. This used to be the LAST statement
+     of the init, so every line below it was a single point of failure for the
+     whole presenter's visibility (#14). Function declarations hoist, so this is
+     safe here. */
+  applyLayout(readLayout());
+
+  /* ===== Default card layout ===== */
+  var CARD_IDS = ['card-cur','card-nxt','card-notes','card-timer'];
+  var MIN_W = 180, MIN_H = 100;
+
+  function defaultLayout() {
+    /* A popup that opened minimised or in a background tab can report 0 here;
+       the old code turned that into negative widths, which CSS discards. */
+    var w = Math.max(640, window.innerWidth || 0);
+    var h = Math.max(400, (window.innerHeight || 0) - 36); /* room for hint bar */
+    return {
+      'card-cur':   { x: 16,        y: 16,            w: Math.round(w*0.55) - 24, h: Math.round(h*0.62) - 16 },
+      'card-nxt':   { x: Math.round(w*0.55) + 8, y: 16, w: w - Math.round(w*0.55) - 24, h: Math.round(h*0.42) - 16 },
+      'card-notes': { x: Math.round(w*0.55) + 8, y: Math.round(h*0.42) + 8, w: w - Math.round(w*0.55) - 24, h: h - Math.round(h*0.42) - 16 },
+      'card-timer': { x: 16,        y: Math.round(h*0.62) + 8, w: Math.round(w*0.55) - 24, h: h - Math.round(h*0.62) - 16 }
+    };
+  }
+
+  /* ===== Apply / save / restore layout ===== */
+  function applyLayout(layout) {
+    Object.keys(layout).forEach(function(id){
+      var el = document.getElementById(id);
+      var l = layout[id];
+      if (el && l) {
+        el.style.left = l.x + 'px';
+        el.style.top = l.y + 'px';
+        el.style.width = l.w + 'px';
+        el.style.height = l.h + 'px';
+      }
+    });
+    rescaleAll();
+  }
+  /* A layout restored from localStorage was written against whatever window
+     size the deck was last presented at. Replayed in a smaller window it puts
+     every card off-screen, and there is no way back because the layout is
+     sticky — so clamp it into view and reject anything malformed. */
+  function sanitizeLayout(layout) {
+    if (!layout || typeof layout !== 'object') return null;
+    var vw = Math.max(MIN_W, window.innerWidth || 0);
+    var vh = Math.max(MIN_H, window.innerHeight || 0);
+    var out = {};
+    for (var i = 0; i < CARD_IDS.length; i++) {
+      var l = layout[CARD_IDS[i]];
+      if (!l) return null;
+      var cw = Math.min(Math.max(+l.w || 0, MIN_W), vw);
+      var ch = Math.min(Math.max(+l.h || 0, MIN_H), vh);
+      var cx = Math.min(Math.max(+l.x || 0, 0), Math.max(0, vw - MIN_W));
+      var cy = Math.min(Math.max(+l.y || 0, 0), Math.max(0, vh - 40));
+      if (!isFinite(cw) || !isFinite(ch) || !isFinite(cx) || !isFinite(cy)) return null;
+      out[CARD_IDS[i]] = { x: cx, y: cy, w: cw, h: ch };
+    }
+    return out;
+  }
+  function readLayout() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
+    return sanitizeLayout(saved) || defaultLayout();
+  }
+  function saveLayout() {
+    var layout = {};
+    CARD_IDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) {
+        layout[id] = {
+          x: parseInt(el.style.left,10) || 0,
+          y: parseInt(el.style.top,10) || 0,
+          w: parseInt(el.style.width,10) || 300,
+          h: parseInt(el.style.height,10) || 200
+        };
+      }
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(layout)); } catch(e) {}
+  }
+
+  /* ===== iframe rescale to fit card body ===== */
+  function rescaleIframe(iframe) {
+    if (!iframe || iframe.style.display === 'none') return;
+    var body = iframe.parentElement;
+    var cw = body.clientWidth, ch = body.clientHeight;
+    if (!cw || !ch) return;
+    var s = Math.min(cw / 1920, ch / 1080);
+    iframe.style.transform = 'scale(' + s + ')';
+    /* Center the scaled iframe in the body */
+    var sw = 1920 * s, sh = 1080 * s;
+    iframe.style.left = Math.max(0, (cw - sw) / 2) + 'px';
+    iframe.style.top = Math.max(0, (ch - sh) / 2) + 'px';
+  }
+  function rescaleAll() {
+    rescaleIframe(iframeCur);
+    rescaleIframe(iframeNxt);
+  }
+  window.addEventListener('resize', rescaleAll);
+
+  /* ===== Drag (move card by header) ===== */
+  document.querySelectorAll('[data-drag]').forEach(function(handle){
+    handle.addEventListener('mousedown', function(e){
+      if (e.button !== 0) return;
+      var card = handle.closest('.pcard');
+      if (!card) return;
+      e.preventDefault();
+      card.classList.add('dragging');
+      document.body.classList.add('is-dragging-card');
+      var startX = e.clientX, startY = e.clientY;
+      var startL = parseInt(card.style.left,10) || 0;
+      var startT = parseInt(card.style.top,10)  || 0;
+      function onMove(ev){
+        var nx = Math.max(0, Math.min(window.innerWidth - 100, startL + ev.clientX - startX));
+        var ny = Math.max(0, Math.min(window.innerHeight - 50, startT + ev.clientY - startY));
+        card.style.left = nx + 'px';
+        card.style.top = ny + 'px';
+      }
+      function onUp(){
+        card.classList.remove('dragging');
+        document.body.classList.remove('is-dragging-card');
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        saveLayout();
+      }
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  });
+
+  /* ===== Resize (drag bottom-right corner) ===== */
+  document.querySelectorAll('[data-resize]').forEach(function(handle){
+    handle.addEventListener('mousedown', function(e){
+      if (e.button !== 0) return;
+      var card = handle.closest('.pcard');
+      if (!card) return;
+      e.preventDefault(); e.stopPropagation();
+      card.classList.add('resizing');
+      document.body.classList.add('is-dragging-card');
+      var startX = e.clientX, startY = e.clientY;
+      var startW = parseInt(card.style.width,10)  || card.offsetWidth;
+      var startH = parseInt(card.style.height,10) || card.offsetHeight;
+      function onMove(ev){
+        var nw = Math.max(180, startW + ev.clientX - startX);
+        var nh = Math.max(100, startH + ev.clientY - startY);
+        card.style.width = nw + 'px';
+        card.style.height = nh + 'px';
+        if (card.querySelector('iframe')) rescaleIframe(card.querySelector('iframe'));
+      }
+      function onUp(){
+        card.classList.remove('resizing');
+        document.body.classList.remove('is-dragging-card');
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        rescaleAll();
+        saveLayout();
+      }
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  });
+
+  /* ===== Preview iframe ready tracking =====
+   * Each iframe loads the deck ONCE with ?preview=1 on init. Subsequent
+   * slide changes are sent via postMessage('preview-goto') so the iframe
+   * just toggles visibility of a different .slide — no reload, no flicker.
+   */
+  var iframeReady = { cur: false, nxt: false };
+  var currentTheme = ${themeJSON};
+  window.addEventListener('message', function(e) {
+    if (!e.data || e.data.type !== 'preview-ready') return;
+    var iframe = null;
+    if (e.source === iframeCur.contentWindow) {
+      iframeReady.cur = true;
+      iframe = iframeCur;
+      postPreviewGoto(iframeCur, idx);
+    } else if (e.source === iframeNxt.contentWindow) {
+      iframeReady.nxt = true;
+      iframe = iframeNxt;
+      postPreviewGoto(iframeNxt, idx + 1 < total ? idx + 1 : idx);
+    }
+    /* Sync current theme to the iframe */
+    if (iframe && currentTheme) {
+      try { iframe.contentWindow.postMessage({ type: 'preview-theme', name: currentTheme }, '*'); } catch(err) {}
+    }
+    if (iframe) rescaleIframe(iframe);
+  });
+
+  function postPreviewGoto(iframe, n) {
+    try {
+      iframe.contentWindow.postMessage({ type: 'preview-goto', idx: n }, '*');
+    } catch(e) {}
+  }
+
+  /* ===== Update content =====
+   * Smooth (no-reload) navigation: send postMessage to iframes instead of
+   * resetting src. Iframes stay loaded, just switch visible .slide.
+   */
+  function update(n) {
+    n = Math.max(0, Math.min(total - 1, n));
+    idx = n;
+
+    /* Current preview — postMessage (smooth) */
+    if (iframeReady.cur) postPreviewGoto(iframeCur, n);
+    curMeta.textContent = (n + 1) + '/' + total;
+
+    /* Next preview */
+    if (n + 1 < total) {
+      iframeNxt.style.display = '';
+      var endEl = document.querySelector('#card-nxt .preview-end');
+      if (endEl) endEl.remove();
+      if (iframeReady.nxt) postPreviewGoto(iframeNxt, n + 1);
+      nxtMeta.textContent = (n + 2) + '/' + total;
+    } else {
+      iframeNxt.style.display = 'none';
+      var body = document.querySelector('#card-nxt .pcard-body');
+      if (body && !body.querySelector('.preview-end')) {
+        var end = document.createElement('div');
+        end.className = 'preview-end';
+        end.textContent = '— END OF DECK —';
+        body.appendChild(end);
+      }
+      nxtMeta.textContent = 'END';
+    }
+
+    /* Notes */
+    var note = slideMeta[n].notes;
+    notesBody.innerHTML = note || '<span class="empty">（这一页还没有逐字稿）</span>';
+
+    /* Timer count */
+    timerCount.textContent = (n + 1) + ' / ' + total;
+  }
+
+  /* ===== Timer ===== */
+  var tStart = Date.now();
+  setInterval(function(){
+    var s = Math.floor((Date.now() - tStart) / 1000);
+    var mm = String(Math.floor(s/60)).padStart(2,'0');
+    var ss = String(s%60).padStart(2,'0');
+    timerDisplay.textContent = mm + ':' + ss;
+  }, 1000);
+  function resetTimer(){ tStart = Date.now(); timerDisplay.textContent = '00:00'; }
+
+  /* ===== BroadcastChannel sync ===== */
+  if (bc) {
+    bc.onmessage = function(e){
+      if (!e.data) return;
+      if (e.data.type === 'go') update(e.data.idx);
+      else if (e.data.type === 'theme' && e.data.name) {
+        currentTheme = e.data.name;
+        /* Forward theme change to preview iframes */
+        [iframeCur, iframeNxt].forEach(function(iframe){
+          try {
+            iframe.contentWindow.postMessage({ type: 'preview-theme', name: e.data.name }, '*');
+          } catch(err) {}
+        });
+      }
+    };
+  }
+  function go(n) {
+    update(n);
+    if (bc) bc.postMessage({ type: 'go', idx: idx });
+  }
+
+  /* ===== Buttons ===== */
+  document.getElementById('btn-prev').addEventListener('click', function(){ go(idx - 1); });
+  document.getElementById('btn-next').addEventListener('click', function(){ go(idx + 1); });
+  document.getElementById('btn-reset').addEventListener('click', resetTimer);
+  document.getElementById('reset-layout').addEventListener('click', function(){
+    if (confirm('恢复默认卡片布局？')) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+      applyLayout(defaultLayout());
+    }
+  });
+
+  /* ===== Keyboard ===== */
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch(e.key) {
+      case 'ArrowRight': case ' ': case 'PageDown': go(idx + 1); e.preventDefault(); break;
+      case 'ArrowLeft':  case 'PageUp':   go(idx - 1); e.preventDefault(); break;
+      case 'Home': go(0); break;
+      case 'End':  go(total - 1); break;
+      case 'r': case 'R': resetTimer(); break;
+      case 'Escape': window.close(); break;
+    }
+  });
+
+  /* ===== Iframe load → rescale (catches initial size) ===== */
+  iframeCur.addEventListener('load', function(){ rescaleIframe(iframeCur); });
+  iframeNxt.addEventListener('load', function(){ rescaleIframe(iframeNxt); });
+
+  /* ===== Init =====
+   * Load each iframe ONCE with the deck file. After they post
+   * 'preview-ready', all subsequent navigation is via postMessage
+   * (smooth, no reload, no flicker).
+   */
+  try {
+    iframeCur.src = deckUrl + '?preview=' + (idx + 1);
+    if (idx + 1 < total) iframeNxt.src = deckUrl + '?preview=' + (idx + 2);
+    /* Initialize notes/timer/count without touching iframes */
+    var m = slideMeta[idx] || {};
+    notesBody.innerHTML = m.notes || '<span class="empty">（这一页还没有逐字稿）</span>';
+    curMeta.textContent = (idx + 1) + '/' + total;
+    nxtMeta.textContent = (idx + 2) + '/' + total;
+    timerCount.textContent = (idx + 1) + ' / ' + total;
+  } catch (e) {
+    /* Report it, but never let it blank the cards. */
+    if (window.console && console.error) console.error('[html-ppt] presenter init:', e);
+  }
+})();
+</` + `script>
+</body></html>`;
+    }
+
+    function fullscreen(){ const el=document.documentElement;
+      if (!document.fullscreenElement) el.requestFullscreen&&el.requestFullscreen();
+      else document.exitFullscreen&&document.exitFullscreen();
+    }
+
+    // theme cycling
+    const root = document.documentElement;
+    const themesAttr = root.getAttribute('data-themes') || document.body.getAttribute('data-themes');
+    const themes = themesAttr ? themesAttr.split(',').map(s=>s.trim()).filter(Boolean) : [];
+    let themeIdx = 0;
+
+    // Auto-detect theme base path from existing <link id="theme-link">
+    let themeBase = root.getAttribute('data-theme-base');
+    if (!themeBase) {
+      const existingLink = document.getElementById('theme-link');
+      if (existingLink) {
+        // el.getAttribute('href') gives the raw relative path written in HTML
+        const rawHref = existingLink.getAttribute('href') || '';
+        const lastSlash = rawHref.lastIndexOf('/');
+        themeBase = lastSlash >= 0 ? rawHref.substring(0, lastSlash + 1) : 'assets/themes/';
+      } else {
+        themeBase = 'assets/themes/';
+      }
+    }
+
+    function applyTheme(name) {
+      let link = document.getElementById('theme-link');
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.id = 'theme-link';
+        document.head.appendChild(link);
+      }
+      link.href = themeBase + name + '.css';
+      root.setAttribute('data-theme', name);
+      const ind = document.querySelector('.theme-indicator');
+      if (ind) ind.textContent = name;
+    }
+    function cycleTheme(fromRemote){
+      if (!themes.length) return;
+      themeIdx = (themeIdx+1) % themes.length;
+      const name = themes[themeIdx];
+      applyTheme(name);
+      /* Broadcast to other window (audience ↔ presenter) */
+      if (!fromRemote && bc) bc.postMessage({ type: 'theme', name: name });
+    }
+
+    // animation cycling on current slide
+    let animIdx = 0;
+    function cycleAnim(){
+      animIdx = (animIdx+1) % ANIMS.length;
+      const a = ANIMS[animIdx];
+      const target = slides[idx].querySelector('[data-anim-target]') || slides[idx];
+      ANIMS.forEach(x => target.classList.remove('anim-'+x));
+      void target.offsetWidth;
+      target.classList.add('anim-'+a);
+      target.setAttribute('data-anim', a);
+      const ind = document.querySelector('.anim-indicator');
+      if (ind) ind.textContent = a;
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey||e.ctrlKey||e.altKey) return;
+      if (e.target.closest('button, a, input, textarea, select') && ['Enter',' '].includes(e.key)) return;
+      switch (e.key) {
+        case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': go(idx+1); e.preventDefault(); break;
+        case 'ArrowLeft': case 'PageUp': case 'Backspace': go(idx-1); e.preventDefault(); break;
+        case 'Home': go(0); break;
+        case 'End': go(total-1); break;
+        case 'f': case 'F': fullscreen(); break;
+        case 's': case 'S': openPresenterWindow(); break;
+        case 'n': case 'N': toggleNotes(); break;
+        case 'o': case 'O': toggleOverview(); break;
+        case 't': case 'T': cycleTheme(); break;
+        case 'a': case 'A': cycleAnim(); break;
+        case 'Escape': toggleOverview(false); toggleNotes(false); break;
+      }
+    });
+
+    /* ===== Touch navigation =====
+     * Phones have no arrow keys (#15). Swipe left for next, right for prev.
+     *
+     * Deliberately passive: we never call preventDefault, so pinch-zoom and
+     * any native scrolling keep working and the browser is free to scroll
+     * while we are still deciding. A gesture only counts as a swipe if it is
+     * single-finger, clearly horizontal, long enough and quick enough —
+     * otherwise it falls through untouched.
+     */
+    (function initTouchNav(){
+      /* No capability sniffing on purpose. Touch listeners cost nothing on a
+         device that never fires them, and `ontouchstart in window` /
+         maxTouchPoints both misreport on touchscreen laptops and some
+         tablets — a guard here would silently remove the feature on exactly
+         the devices that need it. */
+      var SWIPE_MIN_PX = 50;    // shorter than this is a tap or a wobble
+      var SWIPE_RATIO  = 1.5;   // must be this much more horizontal than vertical
+      var SWIPE_MAX_MS = 800;   // slower than this is a drag, not a swipe
+
+      var x0 = 0, y0 = 0, t0 = 0, tracking = false;
+
+      function interactive(target) {
+        if (!target || !target.closest) return false;
+        /* Don't steal the gesture from the overview grid, the notes drawer,
+           or anything the author made scrollable or tappable. */
+        return !!target.closest('.overview, .notes-overlay, a, button, input, textarea, select, [data-no-swipe]');
+      }
+
+      document.addEventListener('touchstart', function(e){
+        if (e.touches.length !== 1 || interactive(e.target)) { tracking = false; return; }
+        x0 = e.touches[0].clientX;
+        y0 = e.touches[0].clientY;
+        t0 = Date.now();
+        tracking = true;
+      }, { passive: true });
+
+      document.addEventListener('touchmove', function(e){
+        /* A second finger means pinch-zoom — abandon the swipe. */
+        if (e.touches.length > 1) tracking = false;
+      }, { passive: true });
+
+      document.addEventListener('touchend', function(e){
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        if (Date.now() - t0 > SWIPE_MAX_MS) return;
+        var dx = t.clientX - x0, dy = t.clientY - y0;
+        if (Math.abs(dx) < SWIPE_MIN_PX) return;
+        if (Math.abs(dx) < Math.abs(dy) * SWIPE_RATIO) return;
+        go(dx < 0 ? idx + 1 : idx - 1);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', function(){ tracking = false; }, { passive: true });
+    })();
+
+    // hash deep-link
+    function fromHash(){
+      const m = /^#\/(\d+)/.exec(location.hash||'');
+      if (m) go(Math.max(0, parseInt(m[1],10)-1));
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+    go(idx);
+  });
+})();
+</script>
+</body>
+</html>
