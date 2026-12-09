@@ -1,0 +1,22 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "presentations": {
+      "EDA3121": {
+        "page": {
+          ".read": true,
+          ".write": "auth != null && auth.uid === 'dzzoPm1NDsRJ2q3pHLyhvg0WaXr2'",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 15 && newData.val() % 1 === 0"
+        }
+      },
+      "FE20261210": {
+        "page": {
+          ".read": true,
+          ".write": "auth != null && auth.uid === 'dzzoPm1NDsRJ2q3pHLyhvg0WaXr2'",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 73 && newData.val() % 1 === 0"
+        }
+      }
+    }
+  }
+}
