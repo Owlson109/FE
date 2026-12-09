@@ -1200,7 +1200,7 @@ window.FEIllustrations = (() => {
     const art=sl.querySelector('.hinge-plate');if(!art)return;
     const find=name=>art.querySelector('.'+name);
     const many=name=>Array.from(art.querySelectorAll(name));
-    const fixed=[104,233],pivot=[327,260],rest=[456,284],arcStart=[518,309];
+    const fixed=[108,240],pivot=[327,260],rest=[456,284],arcStart=[518,309];
     const belly=find('h-belly'),mask=find('h-belly-mask'),wash=find('h-wash'),highlight=find('h-highlight');
     const fibres=many('.h-fibres path'),prox=many('[data-end="prox"]'),dist=many('[data-end="dist"]');
     const moving=find('hinge-far'),footprint=find('hinge-footprint'),mark=find('hinge-insert');
@@ -1210,7 +1210,9 @@ window.FEIllustrations = (() => {
     function draw(t){
       const angle=-52*t,rad=angle*Math.PI/180;
       const end=rotate(rest,rad,pivot);
-      const handle1=[194,163-9*t],handle2=[342,164-15*t];
+      // Keep the belly beside the fixed shaft. The distal tendon follows the moving insertion.
+      const handle1=[181,lerp(220,227,t)];
+      const handle2=[lerp(323,305,t),lerp(198,206,t)];
       function axis(u){
         const v=1-u;
         return [0,1].map(j=>v*v*v*fixed[j]+3*v*v*u*handle1[j]+3*v*u*u*handle2[j]+u*u*u*end[j]);
@@ -1227,7 +1229,7 @@ window.FEIllustrations = (() => {
         return [p[0]-dy/length*spread,p[1]+dx/length*spread];
       }
       const line=(a,b,v,vary=0)=>{
-        const count=Math.max(4,Math.ceil((b-a)*40));
+        const count=Math.max(4,Math.ceil(Math.abs(b-a)*40));
         return Array.from({length:count+1},(_,i)=>{
           const p=i/count;
           return point(edge(lerp(a,b,p),v+vary*Math.sin(Math.PI*p)));
