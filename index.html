@@ -398,7 +398,7 @@ body.audience{
 }
 
 /* On narrow portrait screens the slides become vertically readable cards. */
-@media (orientation:portrait) and (max-width:980px){
+@media (orientation:portrait) and (max-width:1280px), (orientation:landscape) and (max-height:500px) and (max-width:1000px){
   .audience .stage-viewport{
     overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
     scroll-padding-bottom:var(--dock-room,53px);
@@ -496,7 +496,7 @@ body.audience{
 
 .deck .recap-slide{padding:0;overflow:hidden;background:#122420}
 .recap-slide .recap-frame{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
-@media (orientation:portrait) and (max-width:980px){
+@media (orientation:portrait) and (max-width:1280px), (orientation:landscape) and (max-height:500px) and (max-width:1000px){
  .audience .deck .recap-slide.is-active{height:var(--stage-visible-height,100dvh);min-height:var(--stage-visible-height,100dvh);padding:0}
  .audience .recap-slide .recap-frame{height:calc(100% - var(--dock-room,64px))}
 }
@@ -519,7 +519,7 @@ body.audience{
 .speak .phase-readout [role=status]{font-size:14px}
 .speak .phase-readout [role=timer]{font-size:37px}
 .speak .phase-buttons .ui{font-size:16px;padding:7px 12px}
-@media (orientation:portrait) and (max-width:980px){
+@media (orientation:portrait) and (max-width:1280px), (orientation:landscape) and (max-height:500px) and (max-width:1000px){
  .audience .research-footer{grid-template-columns:1fr;gap:13px;margin-top:14px}
  .audience .research-footer .phase{padding:8px 4px}
  .audience .research-clock{border:0;padding:0;gap:12px}
@@ -756,7 +756,7 @@ html:lang(en) .slide svg text{letter-spacing:-.025em}
 html:lang(en) :is([data-scene=structure],[data-scene=latissimus],[data-scene=rectus],[data-scene=calf],[data-scene=pec-sites]) svg text{font-size:81%!important}
 html:lang(en) .nav-label{white-space:nowrap}
 @media(max-width:850px){html:lang(en) .decknav .nav-label{display:none}}
-@media (orientation:portrait) and (max-width:980px){
+@media (orientation:portrait) and (max-width:1280px), (orientation:landscape) and (max-height:500px) and (max-width:1000px){
  .audience .slide.is-active:not(.recap-slide){padding-top:max(48px,env(safe-area-inset-top) + 43px)}
  .fe-tools .ui{min-height:32px;font-size:12px}
  .fe-tools{top:9px}
@@ -776,7 +776,7 @@ html:lang(en) [data-scene=pec-action] .col-text .prompt{font-size:42px;line-heig
 html:lang(en) [data-scene=pec-action] .col-text .answer{font-size:49px;line-height:1.12}
 html:lang(en) [data-scene=pec-action] .col-text .remark,
 html:lang(en) [data-scene=pec-action] .col-text .condition{font-size:32px;line-height:1.28}
-@media (orientation:portrait) and (max-width:980px){
+@media (orientation:portrait) and (max-width:1280px), (orientation:landscape) and (max-height:500px) and (max-width:1000px){
  html:lang(en) .audience .reportread .attachments>div{grid-template-columns:68px minmax(0,1fr)}
  html:lang(en) .audience .attachment-slide .principle{grid-template-columns:93px minmax(0,1fr)}
  html:lang(en) .audience .attachment-slide .principle b{font-size:clamp(13px,2.6vw,19px)}
@@ -786,6 +786,55 @@ html:lang(en) [data-scene=pec-action] .col-text .condition{font-size:32px;line-h
 }
 html:lang(en) [data-scene=pec-sites] svg .fe-lateral-lip{font-size:18px!important}
 html:lang(en) [data-scene=pec-sites] .atlas-pin text[text-anchor=end]{font-size:20px!important}
+
+@media (orientation:portrait) and (max-width:1280px), (orientation:landscape) and (max-height:500px) and (max-width:1000px) {
+ .audience .stage-viewport{height:calc(100% - var(--dock-room,54px))}
+ .audience .stage-viewport::after{display:none}
+ .audience .deck{background:var(--paper)}
+ html:lang(en) .audience .reportread .attachments>div{grid-template-columns:minmax(6.1em,max-content) minmax(0,1fr)}
+ html:lang(en) .audience .reportread .attachments dt{font-size:clamp(13px,1.85vw,19px)}
+ .audience .slide .coverart{padding-bottom:12px}
+ .audience .deck .cover.is-active{padding:0}
+ .audience .cover .covertype{padding-top:max(56px,env(safe-area-inset-top))}
+ .audience .slide.is-active:not(.cover):not(.recap-slide){min-height:var(--stage-visible-height)}
+ .audience .slide.is-active .slidehead{flex-shrink:0}
+ .audience .deck .recap-slide .recap-frame{top:45px;height:calc(100% - 45px)}
+ .audience .fe-tools{top:max(6px,env(safe-area-inset-top))}
+ .audience .slide :is(.col-img,.col-text,.report-side,.rperead,.reportread,.compcol){min-width:0}
+ .audience .slide :is(.answer,.prompt,.remark,.phase,.attachments dd){overflow-wrap:break-word}
+ .audience .decknav{max-width:calc(100% - 12px)}
+ .audience .decknav .dots{display:none}
+ .audience .dialog{max-height:85dvh}
+}
+@media (orientation:portrait) and (min-width:700px) and (max-width:1280px){
+ .audience .slide.is-active:not(.cover):not(.recap-slide){padding-inline:clamp(24px,3.6vw,46px);justify-content:flex-start}
+ .audience .slide.is-active :is(.split,.rpegrid,.research),.audience .attachment-slide .elbow-demo{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:clamp(16px,2.8vw,32px);flex:0 0 auto
+ }
+ .audience .slide.is-active .report{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+ .audience .slide.is-active .col-img>figure,.audience .slide .report-side :is(.motion,.specimen),.audience .slide.is-active .rpegrid>.drawn,.audience .slide .elbow-demo .col-img figure{height:clamp(290px,44vw,510px)}
+ .audience .slide.is-active .col-img>.examplate{height:auto}
+ .audience .cover .covergrid{min-height:var(--stage-visible-height)}
+ .audience .cover .coverart figure{height:100%;min-height:clamp(360px,48vh,650px)}
+ .audience .cover .coverart{display:grid;min-height:0}
+ .audience .cover .covertype{padding-inline:6vw}
+ .audience .slide .research-footer{margin-top:28px}
+ .audience .decknav button.ui{min-height:40px}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:1000px){
+ .audience .cover .covergrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .audience .cover .coverart figure{min-height:220px}
+ .audience .cover .covertype h1{font-size:clamp(32px,5.4vw,50px)}
+ .audience .slide.is-active :is(.split,.rpegrid,.research){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .audience .slide.is-active :is(.slidehead h2,.answer){font-size:28px}
+ .audience .deck .slide :is(.prompt,.remark,.condition,.attachments dd,.numberlist li){font-size:18px}
+ .audience .slide .col-img>figure,.audience .slide .elbow-demo .col-img figure,.audience .slide .rpegrid>.drawn,.audience .slide .report-side :is(.motion,.specimen){height:245px}
+ .audience .decknav .nav-label{display:none}
+}
+@media (max-width:480px){
+ .audience .research-clock{flex-wrap:wrap}
+ .audience .decknav button.ui{min-width:clamp(32px,10vw,44px);min-height:40px}
+}
 </style></head><body class="tpl-presenter-mode-reveal tpl-course-module"><div class="fe-tools" translate="no">
  <span id="fe-live-status" role="status"></span>
  <button type="button" class="ui" id="fe-live-start" hidden></button>
@@ -2097,18 +2146,22 @@ window.FEClassroom = (function () {
   if(k==='s'||k==='n'){e.preventDefault();if(mode==='audience')openSpeaker();}
   if(k==='escape'&&mode==='speaker')window.close();
  }
- const portraitStage=matchMedia('(orientation:portrait) and (max-width:980px)');
+ const portraitStage=matchMedia('(orientation:portrait) and (max-width:1280px), (orientation:landscape) and (max-height:500px) and (max-width:1000px)');
  let stageViewport=null;
  function fitDeck(host,stacked,nav){
   const w=Number(deck.dataset.w)||1920,h=Number(deck.dataset.h)||1080;
   deck.style.setProperty('--deck-w',w+'px');deck.style.setProperty('--deck-h',h+'px');
   const fit=()=>{
    const portrait=stacked?.matches;
-   const scale=portrait?1:Math.min(host.clientWidth/w,host.clientHeight/h);
+   // Give landscape tablets more vertical space for the illustrations and captions.
+   const tablet=nav && !portrait && host.clientWidth<=1440 && host.clientWidth>=700 && host.clientWidth/host.clientHeight<1.62;
+   const canvasHeight=tablet?Math.min(1360,Math.max(h,(host.clientHeight-nav.offsetHeight-14)*w/host.clientWidth)):h;
+   deck.style.setProperty('--deck-h',canvasHeight+'px');
+   const scale=portrait?1:Math.min(host.clientWidth/w,host.clientHeight/canvasHeight);
    deck.style.setProperty('--deck-scale',String(scale||1));
    if(nav){
     const toolbarHeight=nav.offsetHeight;
-    const letterbox=portrait?0:Math.max(0,(host.clientHeight-h*scale)/2);
+    const letterbox=portrait?0:Math.max(0,(host.clientHeight-canvasHeight*scale)/2);
     // Use the empty margin below the canvas when it can hold the toolbar.
     nav.style.setProperty('--dock-lift',Math.max(0,letterbox-toolbarHeight-6)+'px');
     host.style.setProperty('--dock-room',(toolbarHeight+12)+'px');
